@@ -119,6 +119,7 @@ class MobberPipeline:
                         "box": [x / width, y / height, w / width, h / height],
                         "emotion": EMOTION_LABELS[int(p.argmax())],
                         "confidence": float(p.max()),
+                        "probs": [round(float(v), 4) for v in p],
                     }
                     for (x, y, w, h), p in zip(boxes, probs)
                 ],

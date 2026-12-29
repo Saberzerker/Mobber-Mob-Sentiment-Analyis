@@ -1,0 +1,486 @@
+{
+  "model": "models/student.onnx",
+  "labels": [
+    "angry",
+    "fearful",
+    "happy",
+    "neutral",
+    "sad",
+    "surprised"
+  ],
+  "rated_by_people": false,
+  "note": "Nobody has rated these clips. The emotions are the model's output, not the truth. Mix is the mean of per-frame area-weighted face probabilities over frames with faces.",
+  "n_clips": 22,
+  "top_emotion_counts": {
+    "angry": 0,
+    "fearful": 0,
+    "happy": 0,
+    "neutral": 4,
+    "sad": 18,
+    "surprised": 0
+  },
+  "clips": [
+    {
+      "id": "tel-aviv-pride-2011",
+      "title": "Tel Aviv Gay Pride Parade 2011.webm",
+      "event": "Pride parade (Tel Aviv/Dublin Pride 2011)",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Tel_Aviv_Gay_Pride_Parade_2011.webm",
+      "author": "Super Shemik.",
+      "licence": "CC BY 3.0",
+      "seconds_analysed": 49.016,
+      "frames_analysed": 246,
+      "frames_with_faces": 246,
+      "median_faces": 6.0,
+      "mean_emotion_mix": [
+        0.1647648481003279,
+        0.10323202931459395,
+        0.11203799103664577,
+        0.28100348911592427,
+        0.32607920964127096,
+        0.012882431926681146
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "durga-puja-sovabazar-2012",
+      "title": "Durga Puja Spectators - Courtyard - Sovabazar Royal Palace - Kolkata 2012-10-20 1001.ogv",
+      "event": "Durga Puja spectators, Kolkata 2012",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Durga_Puja_Spectators_-_Courtyard_-_Sovabazar_Royal_Palace_-_Kolkata_2012-10-20_1001.ogv",
+      "author": "Biswarup Ganguly",
+      "licence": "CC BY 3.0",
+      "seconds_analysed": 61.0,
+      "frames_analysed": 306,
+      "frames_with_faces": 300,
+      "median_faces": 11.0,
+      "mean_emotion_mix": [
+        0.10733780960942871,
+        0.06378917784684746,
+        0.06279283127957873,
+        0.3070697378107191,
+        0.4535234680281913,
+        0.005486976002656168
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "durga-puja-falguni-2013",
+      "title": "Durga Puja Spectators - Falguni Sangha - Suren Tagore Road - Kolkata 2013-10-11 3397.ogv",
+      "event": "Durga Puja spectators, Kolkata 2013",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Durga_Puja_Spectators_-_Falguni_Sangha_-_Suren_Tagore_Road_-_Kolkata_2013-10-11_3397.ogv",
+      "author": "Biswarup Ganguly",
+      "licence": "CC BY 3.0",
+      "seconds_analysed": 41.2,
+      "frames_analysed": 207,
+      "frames_with_faces": 207,
+      "median_faces": 24.0,
+      "mean_emotion_mix": [
+        0.12155638181509612,
+        0.055579596307474506,
+        0.03737989162524845,
+        0.17073934982076958,
+        0.6097189236219414,
+        0.005025855627726135
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "ec-vsv-supporters-2009",
+      "title": "EC VSV supporters (9705224125).ogv",
+      "event": "Ice hockey supporters (EC VSV)",
+      "page_url": "https://commons.wikimedia.org/wiki/File:EC_VSV_supporters_(9705224125).ogv",
+      "author": "Alex Micheu Photography from VILLACH, Austria",
+      "licence": "CC BY-SA 2.0",
+      "seconds_analysed": 47.00533867200534,
+      "frames_analysed": 236,
+      "frames_with_faces": 216,
+      "median_faces": 13.0,
+      "mean_emotion_mix": [
+        0.2184790409014736,
+        0.09518234033779056,
+        0.15206563740785786,
+        0.21039826553868368,
+        0.3137531291686847,
+        0.010121583620879712
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "bernie-philadelphia-2016",
+      "title": "Bernie supporters at the Bernie Sanders Rally in Philadelphia, April 2016.webm",
+      "event": "Bernie Sanders rally, Philadelphia 2016",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Bernie_supporters_at_the_Bernie_Sanders_Rally_in_Philadelphia,_April_2016.webm",
+      "author": "urSESSIONx",
+      "licence": "CC BY 3.0",
+      "seconds_analysed": 42.009,
+      "frames_analysed": 211,
+      "frames_with_faces": 211,
+      "median_faces": 37.0,
+      "mean_emotion_mix": [
+        0.0995006133254409,
+        0.07284812183965514,
+        0.12003577370616457,
+        0.2941669076660275,
+        0.40504807098581924,
+        0.008400512964822027
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "moscow-internet-rally-2017-v11",
+      "title": "Internet freedom rally in Moscow (2017-07-23) vid 11.ogv",
+      "event": "Internet freedom rally, Moscow 2017-07-23",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Internet_freedom_rally_in_Moscow_(2017-07-23)_vid_11.ogv",
+      "author": "Krassotkin",
+      "licence": "CC0",
+      "seconds_analysed": 120.0,
+      "frames_analysed": 600,
+      "frames_with_faces": 597,
+      "median_faces": 25.0,
+      "mean_emotion_mix": [
+        0.2597744071764759,
+        0.1176357140119118,
+        0.06670348306949976,
+        0.28238226368453456,
+        0.252708915534395,
+        0.020795216337710053
+      ],
+      "top_emotion": "neutral"
+    },
+    {
+      "id": "fete-du-citron-menton-2020",
+      "title": "F\u00eate du Citron. Corso des Fruits d'Or. 2020-02-23.webm",
+      "event": "Fete du Citron, Menton 2020 (Golden Fruits Parade)",
+      "page_url": "https://commons.wikimedia.org/wiki/File:F%C3%AAte_du_Citron._Corso_des_Fruits_d%27Or._2020-02-23.webm",
+      "author": "Shesmax",
+      "licence": "CC BY-SA 4.0",
+      "seconds_analysed": 120.0,
+      "frames_analysed": 601,
+      "frames_with_faces": 600,
+      "median_faces": 20.0,
+      "mean_emotion_mix": [
+        0.21033339216128905,
+        0.07737512448879291,
+        0.08371892531441873,
+        0.17567169433991012,
+        0.4455642594450061,
+        0.007336605339513937
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "sydney-ukraine-rally-2022",
+      "title": "We stand with Ukraine demonstration in Sydney, Australia - 27 February 2022.webm",
+      "event": "We stand with Ukraine demonstration, Sydney 2022",
+      "page_url": "https://commons.wikimedia.org/wiki/File:We_stand_with_Ukraine_demonstration_in_Sydney,_Australia_-_27_February_2022.webm",
+      "author": "Maksym Kozlenko",
+      "licence": "CC BY-SA 4.0",
+      "seconds_analysed": 38.6,
+      "frames_analysed": 194,
+      "frames_with_faces": 194,
+      "median_faces": 39.0,
+      "mean_emotion_mix": [
+        0.23940058933101344,
+        0.09282687977097386,
+        0.06927571646236189,
+        0.18518260389809604,
+        0.40668968637598396,
+        0.006624523036590904
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "equality-march-krakow-2023",
+      "title": "02023 0016 Equality March 2023 in Krak\u00f3w.webm",
+      "event": "Equality March, Krakow 2023",
+      "page_url": "https://commons.wikimedia.org/wiki/File:02023_0016_Equality_March_2023_in_Krak%C3%B3w.webm",
+      "author": "Silar",
+      "licence": "CC BY-SA 4.0",
+      "seconds_analysed": 27.414,
+      "frames_analysed": 138,
+      "frames_with_faces": 138,
+      "median_faces": 40.0,
+      "mean_emotion_mix": [
+        0.1533260794331329,
+        0.06362808846768404,
+        0.07909510885731807,
+        0.22322433708839104,
+        0.47729591105911345,
+        0.0034304750918638743
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "pride-parade-2022-52255157310",
+      "title": "Pride Parade 2022 (52255157310).webm",
+      "event": "Pride Parade 2022 (unspecified city)",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Pride_Parade_2022_(52255157310).webm",
+      "author": "GoToVan",
+      "licence": "CC BY 2.0",
+      "seconds_analysed": 119.814,
+      "frames_analysed": 600,
+      "frames_with_faces": 599,
+      "median_faces": 9.0,
+      "mean_emotion_mix": [
+        0.1314021991497604,
+        0.0949520725761961,
+        0.1744064338365991,
+        0.33587286862158316,
+        0.24784253969367567,
+        0.01552388419516037
+      ],
+      "top_emotion": "neutral"
+    },
+    {
+      "id": "sylhet-stadium-spectators-2023",
+      "title": "Spectator at Sylhet International Stadium on March 2023.webm",
+      "event": "Spectators, Sylhet International Stadium 2023",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Spectator_at_Sylhet_International_Stadium_on_March_2023.webm",
+      "author": "Rocky Masum",
+      "licence": "CC BY-SA 4.0",
+      "seconds_analysed": 22.214000000000002,
+      "frames_analysed": 112,
+      "frames_with_faces": 65,
+      "median_faces": 8.0,
+      "mean_emotion_mix": [
+        0.24649172601493774,
+        0.06944628559918223,
+        0.118927412556419,
+        0.11890373650984166,
+        0.43550600684410223,
+        0.010724828703937069
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "football-supporters-cc-by-2",
+      "title": "Football supporters.webm",
+      "event": "Football supporters (unspecified match)",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Football_supporters.webm",
+      "author": "Alper \u00c7u\u011fun",
+      "licence": "CC BY 2.0",
+      "seconds_analysed": 33.431,
+      "frames_analysed": 168,
+      "frames_with_faces": 168,
+      "median_faces": 10.5,
+      "mean_emotion_mix": [
+        0.15288372430166505,
+        0.08736465469898273,
+        0.08111429615311885,
+        0.3395273439780881,
+        0.3257194048000245,
+        0.0133905746748453
+      ],
+      "top_emotion": "neutral"
+    },
+    {
+      "id": "nwaottam-festival-2024",
+      "title": "Nwaottam Festival.webm",
+      "event": "Nwaottam Festival, Opobo, Nigeria",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Nwaottam_Festival.webm",
+      "author": "ABORISADEADETONA",
+      "licence": "CC BY-SA 4.0",
+      "seconds_analysed": 86.8,
+      "frames_analysed": 435,
+      "frames_with_faces": 391,
+      "median_faces": 12.0,
+      "mean_emotion_mix": [
+        0.1299605302311552,
+        0.06589268879552014,
+        0.09003017456247255,
+        0.3319210263066347,
+        0.3742569334134879,
+        0.007938648741849907
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "europride-thessaloniki-2024",
+      "title": "Europride Thessaloniki 2024 - Pride March with Dancing and Drummers.webm",
+      "event": "Europride Thessaloniki 2024 march",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Europride_Thessaloniki_2024_-_Pride_March_with_Dancing_and_Drummers.webm",
+      "author": "Irdiism",
+      "licence": "CC BY-SA 4.0",
+      "seconds_analysed": 69.4,
+      "frames_analysed": 348,
+      "frames_with_faces": 346,
+      "median_faces": 8.0,
+      "mean_emotion_mix": [
+        0.19298800594524804,
+        0.07788500392377705,
+        0.07991329148511653,
+        0.23615741141591864,
+        0.4027482518829362,
+        0.01030803503314108
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "desfile-llamadas-2025-cuareim",
+      "title": "Desfile de Llamadas 2025, Cuareim1080.webm",
+      "event": "Desfile de Llamadas 2025, Montevideo",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Desfile_de_Llamadas_2025,_Cuareim1080.webm",
+      "author": "Efeland",
+      "licence": "CC BY-SA 4.0",
+      "seconds_analysed": 119.804,
+      "frames_analysed": 600,
+      "frames_with_faces": 596,
+      "median_faces": 14.0,
+      "mean_emotion_mix": [
+        0.1344175725198633,
+        0.09164694428866307,
+        0.13895114738184264,
+        0.29777387365729185,
+        0.32691430189263565,
+        0.010296159999773366
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "roma-pride-2025",
+      "title": "Roma Pride 2025 videos (2) - Crowd and Szilv\u00e1si Gipsy Folk Band.webm",
+      "event": "Roma Pride 2025, Budapest",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Roma_Pride_2025_videos_(2)_-_Crowd_and_Szilv%C3%A1si_Gipsy_Folk_Band.webm",
+      "author": "Envagyokabela",
+      "licence": "CC BY-SA 4.0",
+      "seconds_analysed": 30.807000000000002,
+      "frames_analysed": 155,
+      "frames_with_faces": 155,
+      "median_faces": 10.0,
+      "mean_emotion_mix": [
+        0.19913464443602752,
+        0.07257231960313455,
+        0.10593422301138954,
+        0.22663829368857183,
+        0.3894575786317282,
+        0.0062629434444275945
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "peace-march-hungary-2026-03-15",
+      "title": "Peace March for Hungary - 2026.03.15.ogg",
+      "event": "Peace March for Hungary, 15 March 2026",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Peace_March_for_Hungary_-_2026.03.15.ogg",
+      "author": "Elekes Andor",
+      "licence": "CC BY 4.0",
+      "seconds_analysed": 119.80466630493761,
+      "frames_analysed": 600,
+      "frames_with_faces": 600,
+      "median_faces": 7.0,
+      "mean_emotion_mix": [
+        0.14337361047858696,
+        0.11074028841120405,
+        0.08463662558578032,
+        0.3045935895217311,
+        0.3405733367908579,
+        0.01608254756026895
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "chicago-pride-2026",
+      "title": "Chicago Pride Parade 2026 112916.webm",
+      "event": "Chicago Pride Parade 2026",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Chicago_Pride_Parade_2026_112916.webm",
+      "author": "AlphaBeta135",
+      "licence": "CC0",
+      "seconds_analysed": 76.007,
+      "frames_analysed": 381,
+      "frames_with_faces": 381,
+      "median_faces": 10.0,
+      "mean_emotion_mix": [
+        0.23776169947392153,
+        0.10358266920591541,
+        0.10872707592490025,
+        0.10078222365936487,
+        0.44086496331609065,
+        0.008281371054779338
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "cologne-pride-2026",
+      "title": "Cologne Pride 2026.mpg",
+      "event": "Cologne Pride 2026 (CSD parade)",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Cologne_Pride_2026.mpg",
+      "author": "ThorAdam2509",
+      "licence": "CC BY-SA 4.0",
+      "seconds_analysed": 120.0,
+      "frames_analysed": 601,
+      "frames_with_faces": 585,
+      "median_faces": 7.0,
+      "mean_emotion_mix": [
+        0.0807624570862502,
+        0.05372110896509356,
+        0.23593869861763847,
+        0.2731921026027498,
+        0.3482238796988693,
+        0.008161749777243644
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "broomfield-blues-2026",
+      "title": "Broomfield Blues 2026 walk-in at Broomfield Park Palmers Green London England.webm",
+      "event": "Broomfield Blues 2026, London",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Broomfield_Blues_2026_walk-in_at_Broomfield_Park_Palmers_Green_London_England.webm",
+      "author": "Acabashi",
+      "licence": "CC BY-SA 4.0",
+      "seconds_analysed": 83.223,
+      "frames_analysed": 417,
+      "frames_with_faces": 416,
+      "median_faces": 18.0,
+      "mean_emotion_mix": [
+        0.2835665336110651,
+        0.058509720719815035,
+        0.08142947743174908,
+        0.16715921323572486,
+        0.40421635598818284,
+        0.005118698370617736
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "marseillaise-demo-2026-10-17",
+      "title": "La Marseillaise lors de la manifestation du 17 octobre 2026 - avenue de l'Europe \u00e0 Aix-en-Provence.webm",
+      "event": "Demonstration, Paris area 17 Oct 2026",
+      "page_url": "https://commons.wikimedia.org/wiki/File:La_Marseillaise_lors_de_la_manifestation_du_17_octobre_2026_-_avenue_de_l%27Europe_%C3%A0_Aix-en-Provence.webm",
+      "author": "Gabriel from92",
+      "licence": "CC0",
+      "seconds_analysed": 49.214,
+      "frames_analysed": 247,
+      "frames_with_faces": 246,
+      "median_faces": 6.0,
+      "mean_emotion_mix": [
+        0.15366117676177699,
+        0.08782570055030568,
+        0.08410541615618941,
+        0.2553211312169213,
+        0.4075274359790892,
+        0.011559140566068743
+      ],
+      "top_emotion": "sad"
+    },
+    {
+      "id": "bribir-carnival-kostrena",
+      "title": "Bribir carnival group in Kostrena, Croatia.webm",
+      "event": "Bribir carnival group, Kostrena, Croatia",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Bribir_carnival_group_in_Kostrena,_Croatia.webm",
+      "author": "Djontra wiki",
+      "licence": "CC BY-SA 4.0",
+      "seconds_analysed": 120.0,
+      "frames_analysed": 601,
+      "frames_with_faces": 601,
+      "median_faces": 34.0,
+      "mean_emotion_mix": [
+        0.17890107766390864,
+        0.08585240066626126,
+        0.0667770793319257,
+        0.3904501073649799,
+        0.26801941299759385,
+        0.009999922554692385
+      ],
+      "top_emotion": "neutral"
+    }
+  ]
+}

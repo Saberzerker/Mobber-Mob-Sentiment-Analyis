@@ -27,6 +27,8 @@
 
 - **FER2013**: public facial expression dataset, used to train and check the student
 - **Wikimedia Commons videos**: 22 clips for the VAE and LSTM, listed with authors and licences in `data/videos.csv`
+- **Page sample clips**: two 15 s cuts, re-encoded. "Chicago Pride Parade 2026" by AlphaBeta135, CC0, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chicago_Pride_Parade_2026_112916.webm). "Football supporters" by Alper Çuğun, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Football_supporters.webm)
+- **Font**: Schibsted Grotesk, SIL Open Font Licence 1.1 (`web/public/fonts/OFL.txt`)
 
 ## Pretrained Models
 

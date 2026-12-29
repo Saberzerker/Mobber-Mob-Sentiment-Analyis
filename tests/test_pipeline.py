@@ -107,6 +107,10 @@ def test_two_runs_identical_and_plain_json(pipe, tmp_path):
     assert list(face_frame["emotion_probs"]) == EMOTION_LABELS
     assert len(face_frame["latent_z"]) == 4
     assert all(0 <= v <= 1 for v in face_frame["faces"][0]["box"])
+    for face in face_frame["faces"]:
+        assert len(face["probs"]) == 6 and abs(sum(face["probs"]) - 1) < 1e-3
+        assert all(v == round(v, 4) for v in face["probs"])
+        assert EMOTION_LABELS[int(np.argmax(face["probs"]))] == face["emotion"]
     assert first["summary"]["sample_fps"] == pytest.approx(FPS)
 
 

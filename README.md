@@ -34,7 +34,7 @@ cd web
 npm run dev
 ```
 
-Open http://localhost:5173. The API runs on port 8000, with docs at `/docs`.
+Open http://localhost:5173. The API runs on port 8000, with docs at `/docs`. The page opens on a saved analysis of one of two 15 s sample clips (`web/public/sample.webm` and `sample2.webm`, each with a `.json`), so it works without the API; the API is only needed for your own videos. Its numbers are read from `results/` when the page is built.
 
 `POST /analyze` takes one MP4, AVI, MOV, WebM or MKV file, up to 200 MB. `GET /health` returns `{"status": "ok"}`.
 
