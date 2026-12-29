@@ -6,10 +6,11 @@ import { Limits } from './Limits';
 import { SAMPLES } from './samples';
 import { startFrame } from './mix';
 
+const BASE = import.meta.env.BASE_URL;
 const load = (s) =>
-  fetch(`/${s.file}.json`)
+  fetch(`${BASE}${s.file}.json`)
     .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
-    .then((result) => ({ ...s, name: `${s.file}.webm`, url: `/${s.file}.webm`, result, start: startFrame(result)?.timestamp ?? 0, isSample: true }));
+    .then((result) => ({ ...s, name: `${s.file}.webm`, url: `${BASE}${s.file}.webm`, result, start: startFrame(result)?.timestamp ?? 0, isSample: true }));
 
 export default function App() {
   const [samples, setSamples] = useState({}); // id -> loaded sample

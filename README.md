@@ -34,7 +34,11 @@ cd web
 npm run dev
 ```
 
-Open http://localhost:5173. The API runs on port 8000, with docs at `/docs`. The page opens on a saved analysis of one of two 15 s sample clips (`web/public/sample.webm` and `sample2.webm`, each with a `.json`), so it works without the API; the API is only needed for your own videos. Its numbers are read from `results/` when the page is built.
+Open http://localhost:5173. The page opens on a saved analysis of one of two 15 s sample clips (`web/public/sample.webm` and `sample2.webm`, each with a `.json`). Its numbers are read from `results/` when the page is built.
+
+"Use your own video" runs in the browser, with no server: the video never leaves the computer. It reads up to 2 minutes, five frames a second, on the graphics chip (WebGPU) if the browser has one, else on one CPU thread (WASM), and shows progress with a Cancel button. The browser must be able to play the file (MP4 with H.264 and WebM usually work). The first run loads about 33 MB with WebGPU (models and runtime) or about 19 MB on a CPU-only browser. `web/src/analyse.js` repeats `src/inference.py` and `src/faces.py` step by step: on the same frames it gives the same faces and emotions. Browsers decode video slightly differently from OpenCV, and on the two samples that alone changed the top emotion of 13% and 17% of faces. `tests/test_web_analyse.py` checks its resizing against OpenCV. The face finder it runs is `models/yunet.onnx` with a free input size, made by `python -m scripts.export_web_models` (needs the training packages); this is what lets portrait and small videos run without shrinking their faces.
+
+The API is only needed for research and scripts: it runs on port 8000, with docs at `/docs`. To put the page on any static host, run `npm run build` in `web/` and copy `web/dist/`; links are relative, so a sub-path works. No server is needed.
 
 To run the API in Docker instead (the page is not included):
 
@@ -47,7 +51,7 @@ docker run -p 8000:7860 mobber
 
 ## Results so far
 
-FER2013 scores are on its validation images (6 emotions, disgust left out). Those images were also used to choose the best epoch, so the student's score is slightly generous. The test images haven't been used.
+FER2013 scores are on its validation images (6 emotions, disgust left out). Those images were also used to choose the best epoch, so the student's score is slightly generous. Of the 3,533 images, 265 are exact copies of training images; without them the student gets 68.5% and the teacher 69.1% ([diagnosis.json](results/diagnosis.json), `python -m scripts.diagnose_faces controls`). The test images haven't been used.
 
 | Check | Result | File |
 |---|---|---|
@@ -61,7 +65,7 @@ The LSTM is tested on 4 videos of events it never trained on, and it barely beat
 ## Limits
 
 - **Small faces:** accuracy falls sharply on the small, blurred faces found in crowds.
-- **Crowd mood:** the model calls most of our 22 crowd clips sad, although most show parades and festivals. Nobody has rated those clips yet, so there is no crowd accuracy to report.
+- **Crowd mood:** the model calls most of our 22 crowd clips sad, although most show parades and festivals. Our student calls 45% of the faces in them sad; a ready-made model trained on other photos calls 3% sad and 74% neutral ([diagnosis.json](results/diagnosis.json)). Nobody has rated those clips yet, so we don't know which is closer, and there is no crowd accuracy to report.
 - **Averaging:** large faces dominate, and a crowd split between moods looks neutral.
 - **Faces only:** the scene, body language and sound are ignored.
 - **Distillation:** we haven't trained a student without the teacher, so we don't know whether the teacher helped.

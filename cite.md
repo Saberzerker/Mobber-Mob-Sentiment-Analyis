@@ -33,4 +33,7 @@
 ## Pretrained Models
 
 - `google/vit-base-patch16-224` from HuggingFace Model Hub
-- [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) face detector from OpenCV Zoo (MIT)
+- [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) face detector from OpenCV Zoo (MIT). The page runs a copy with a free input size (`web/src/models/yunet_free_size.onnx`)
+- [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.31.1 (MIT) runs the face finder and the student in the browser; its wasm files ship with the page
+- [HSEmotion](https://github.com/HSE-asavchenko/face-emotion-recognition) `enet_b0_8_best_vgaf` (Apache 2.0), used only for comparison in `scripts/diagnose_faces.py`
+- [FERPlus](https://github.com/microsoft/FERPlus) votes for the FER2013 photos, used only to check labels in `scripts/diagnose_faces.py`

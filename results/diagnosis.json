@@ -1,0 +1,1506 @@
+{
+  "labels": [
+    "angry",
+    "fearful",
+    "happy",
+    "neutral",
+    "sad",
+    "surprised"
+  ],
+  "labelled": {
+    "split": "FER2013 validation",
+    "source": "data/icml_face_data.csv",
+    "majority_guess": 0.2533257854514577,
+    "teacher_input_scaling": {
+      "imagenet (used)": 0.705349561279366,
+      "0.5 / 0.5": 0.694027738465893,
+      "0 to 1": 0.6631757712991792
+    },
+    "seen_training_faces": {
+      "student": {
+        "n": 4000,
+        "accuracy": 0.94525,
+        "called_sad": 0.16125,
+        "called_happy": 0.2615,
+        "happy_called_sad": 0.0009587727708533077,
+        "mean_confidence": 0.8742824196815491
+      },
+      "teacher": {
+        "n": 4000,
+        "accuracy": 0.85475,
+        "called_sad": 0.15675,
+        "called_happy": 0.247,
+        "happy_called_sad": 0.00862895493767977,
+        "mean_confidence": 0.8187073469161987
+      }
+    },
+    "conditions": {
+      "clean": {
+        "student": {
+          "n": 3533,
+          "accuracy": 0.7056326068497027,
+          "called_sad": 0.18879139541466175,
+          "called_happy": 0.24568355505236342,
+          "happy_called_sad": 0.01564245810055866,
+          "mean_confidence": 0.8165407180786133
+        },
+        "teacher": {
+          "n": 3533,
+          "accuracy": 0.705349561279366,
+          "called_sad": 0.16303424851401074,
+          "called_happy": 0.2323804132465327,
+          "happy_called_sad": 0.013407821229050279,
+          "mean_confidence": 0.7877709865570068
+        }
+      },
+      "24 px": {
+        "student": {
+          "n": 3533,
+          "accuracy": 0.4893857911123691,
+          "called_sad": 0.2861590716105293,
+          "called_happy": 0.20520803849419755,
+          "happy_called_sad": 0.1430167597765363,
+          "mean_confidence": 0.7209256291389465
+        },
+        "teacher": {
+          "n": 3533,
+          "accuracy": 0.5788281913388056,
+          "called_sad": 0.2207755448627229,
+          "called_happy": 0.2360600056609114,
+          "happy_called_sad": 0.060335195530726256,
+          "mean_confidence": 0.6934079527854919
+        }
+      },
+      "16 px": {
+        "student": {
+          "n": 3533,
+          "accuracy": 0.310784036229833,
+          "called_sad": 0.4098499858477215,
+          "called_happy": 0.11406736484574016,
+          "happy_called_sad": 0.4245810055865922,
+          "mean_confidence": 0.6263000965118408
+        },
+        "teacher": {
+          "n": 3533,
+          "accuracy": 0.42938013020096233,
+          "called_sad": 0.2657797905462779,
+          "called_happy": 0.19926408151712427,
+          "happy_called_sad": 0.16424581005586592,
+          "mean_confidence": 0.5140323638916016
+        }
+      },
+      "motion blur": {
+        "student": {
+          "n": 3533,
+          "accuracy": 0.392867251627512,
+          "called_sad": 0.4848570619869799,
+          "called_happy": 0.21398245117463913,
+          "happy_called_sad": 0.2737430167597765,
+          "mean_confidence": 0.6874917149543762
+        },
+        "teacher": {
+          "n": 3533,
+          "accuracy": 0.39201811491650157,
+          "called_sad": 0.43758845174073024,
+          "called_happy": 0.17095952448344184,
+          "happy_called_sad": 0.3139664804469274,
+          "mean_confidence": 0.5892195701599121
+        }
+      },
+      "dark x0.3": {
+        "student": {
+          "n": 3533,
+          "accuracy": 0.6224172091706764,
+          "called_sad": 0.25955278799886783,
+          "called_happy": 0.2490801018964053,
+          "happy_called_sad": 0.042458100558659215,
+          "mean_confidence": 0.7841396927833557
+        },
+        "teacher": {
+          "n": 3533,
+          "accuracy": 0.6544013586187376,
+          "called_sad": 0.2720067930936881,
+          "called_happy": 0.21992640815171244,
+          "happy_called_sad": 0.061452513966480445,
+          "mean_confidence": 0.7434529066085815
+        }
+      },
+      "tilted 20 degrees": {
+        "student": {
+          "n": 3533,
+          "accuracy": 0.6176054344749504,
+          "called_sad": 0.22728559298046985,
+          "called_happy": 0.25615624115482594,
+          "happy_called_sad": 0.041340782122905026,
+          "mean_confidence": 0.7777842283248901
+        },
+        "teacher": {
+          "n": 3533,
+          "accuracy": 0.6450608547976224,
+          "called_sad": 0.17152561562411547,
+          "called_happy": 0.24709878290404755,
+          "happy_called_sad": 0.021229050279329607,
+          "mean_confidence": 0.7586297988891602
+        }
+      },
+      "sides cut and stretched 1.3x": {
+        "student": {
+          "n": 3533,
+          "accuracy": 0.6478913105009907,
+          "called_sad": 0.25559015001415225,
+          "called_happy": 0.2762524766487405,
+          "happy_called_sad": 0.0335195530726257,
+          "mean_confidence": 0.7921645045280457
+        },
+        "teacher": {
+          "n": 3533,
+          "accuracy": 0.7076139258420606,
+          "called_sad": 0.165864704217379,
+          "called_happy": 0.23747523351259553,
+          "happy_called_sad": 0.012290502793296089,
+          "mean_confidence": 0.7813097238540649
+        }
+      },
+      "24 px and blur": {
+        "student": {
+          "n": 3533,
+          "accuracy": 0.29295216529861307,
+          "called_sad": 0.34390036795924145,
+          "called_happy": 0.14576846872346447,
+          "happy_called_sad": 0.2994413407821229,
+          "mean_confidence": 0.6015846729278564
+        },
+        "teacher": {
+          "n": 3533,
+          "accuracy": 0.28134729691480326,
+          "called_sad": 0.5193886215680724,
+          "called_happy": 0.11293518256439286,
+          "happy_called_sad": 0.5173184357541899,
+          "mean_confidence": 0.47900983691215515
+        }
+      }
+    },
+    "cutting_out_faces": {
+      "faces_found_share": 0.9487687517690349,
+      "whole photo (as trained)": {
+        "student": {
+          "n": 3352,
+          "accuracy": 0.7088305489260143,
+          "called_sad": 0.1760143198090692,
+          "called_happy": 0.24970167064439142,
+          "happy_called_sad": 0.012865497076023392,
+          "mean_confidence": 0.8191242814064026
+        },
+        "teacher": {
+          "n": 3352,
+          "accuracy": 0.7073389021479713,
+          "called_sad": 0.15125298329355608,
+          "called_happy": 0.23448687350835323,
+          "happy_called_sad": 0.00935672514619883,
+          "mean_confidence": 0.7904799580574036
+        }
+      },
+      "app: tall box, stretched": {
+        "student": {
+          "n": 3352,
+          "accuracy": 0.600835322195704,
+          "called_sad": 0.20077565632458233,
+          "called_happy": 0.2771479713603819,
+          "happy_called_sad": 0.022222222222222223,
+          "mean_confidence": 0.7772630453109741
+        },
+        "teacher": {
+          "n": 3352,
+          "accuracy": 0.6718377088305489,
+          "called_sad": 0.18198090692124105,
+          "called_happy": 0.24701670644391407,
+          "happy_called_sad": 0.014035087719298246,
+          "mean_confidence": 0.7599648833274841
+        }
+      },
+      "square": {
+        "student": {
+          "n": 3352,
+          "accuracy": 0.6497613365155132,
+          "called_sad": 0.1798926014319809,
+          "called_happy": 0.2502983293556086,
+          "happy_called_sad": 0.025730994152046785,
+          "mean_confidence": 0.7926317453384399
+        },
+        "teacher": {
+          "n": 3352,
+          "accuracy": 0.6628878281622912,
+          "called_sad": 0.18914081145584727,
+          "called_happy": 0.24045346062052506,
+          "happy_called_sad": 0.023391812865497075,
+          "mean_confidence": 0.7608497738838196
+        }
+      },
+      "square, 1.2x": {
+        "student": {
+          "n": 3352,
+          "accuracy": 0.6336515513126492,
+          "called_sad": 0.20733890214797135,
+          "called_happy": 0.25507159904534604,
+          "happy_called_sad": 0.026900584795321637,
+          "mean_confidence": 0.78806072473526
+        },
+        "teacher": {
+          "n": 3352,
+          "accuracy": 0.6217183770883055,
+          "called_sad": 0.2568615751789976,
+          "called_happy": 0.24343675417661098,
+          "happy_called_sad": 0.044444444444444446,
+          "mean_confidence": 0.7288714647293091
+        }
+      },
+      "square, 1.4x": {
+        "student": {
+          "n": 3352,
+          "accuracy": 0.5647374701670644,
+          "called_sad": 0.2950477326968974,
+          "called_happy": 0.22673031026252982,
+          "happy_called_sad": 0.07602339181286549,
+          "mean_confidence": 0.7648497223854065
+        },
+        "teacher": {
+          "n": 3352,
+          "accuracy": 0.5444510739856802,
+          "called_sad": 0.3585918854415274,
+          "called_happy": 0.23597852028639618,
+          "happy_called_sad": 0.08304093567251462,
+          "mean_confidence": 0.6864559054374695
+        }
+      }
+    },
+    "label_check": {
+      "faces_with_a_clear_ferplus_vote_in_our_six": 3321,
+      "fer2013_label_agrees_with_votes": 0.6576332429990966,
+      "student_against_votes": 0.672387834989461,
+      "teacher_against_votes": 0.699488105992171,
+      "student_against_fer2013": 0.7142426979825354,
+      "teacher_against_fer2013": 0.7145438121047877
+    }
+  },
+  "crowd": {
+    "clips": 22,
+    "faces": 9232,
+    "rated_by_people": false,
+    "note": "Nobody has labelled these faces. Shares are what the models say, not the truth.",
+    "facing_rule": "nose between the eyes, score 0.6 or more, from YuNet landmarks",
+    "share_facing": 0.5839471403812825,
+    "area_weight_held_by_faces_turned_away": 0.5825067431834192,
+    "top_emotion_share": {
+      "student, app crop": {
+        "all": {
+          "faces": 9232,
+          "clips": 22,
+          "angry": 0.1738518197573657,
+          "fearful": 0.039753032928942805,
+          "happy": 0.05524263431542461,
+          "neutral": 0.2815207972270364,
+          "sad": 0.4480069324090121,
+          "surprised": 0.0016247833622183708,
+          "mean_confidence": 0.6481950283050537
+        },
+        "under 20 px wide": {
+          "faces": 1620,
+          "clips": 19,
+          "angry": 0.16111111111111112,
+          "fearful": 0.03209876543209877,
+          "happy": 0.04135802469135803,
+          "neutral": 0.33209876543209876,
+          "sad": 0.43333333333333335,
+          "surprised": 0.0,
+          "mean_confidence": 0.6220248937606812
+        },
+        "20 to 31 px": {
+          "faces": 3069,
+          "clips": 22,
+          "angry": 0.20332355816226785,
+          "fearful": 0.04105571847507331,
+          "happy": 0.03877484522645813,
+          "neutral": 0.3033561420658195,
+          "sad": 0.41186054089279894,
+          "surprised": 0.0016291951775822744,
+          "mean_confidence": 0.6322475075721741
+        },
+        "32 to 47 px": {
+          "faces": 1873,
+          "clips": 22,
+          "angry": 0.20928990923651897,
+          "fearful": 0.04591564335290977,
+          "happy": 0.04378003203416978,
+          "neutral": 0.2386545648691938,
+          "sad": 0.4607581420181527,
+          "surprised": 0.001601708489054992,
+          "mean_confidence": 0.6598544716835022
+        },
+        "48 px and over": {
+          "faces": 2670,
+          "clips": 22,
+          "angry": 0.12284644194756554,
+          "fearful": 0.03857677902621723,
+          "happy": 0.09063670411985018,
+          "neutral": 0.2558052434456929,
+          "sad": 0.4895131086142322,
+          "surprised": 0.0026217228464419477,
+          "mean_confidence": 0.6742250323295593
+        },
+        "facing the camera": {
+          "faces": 5391,
+          "clips": 22,
+          "angry": 0.17788907438323132,
+          "fearful": 0.03431645334817288,
+          "happy": 0.05434984232980894,
+          "neutral": 0.27712854757929883,
+          "sad": 0.4552031163049527,
+          "surprised": 0.0011129660545353367,
+          "mean_confidence": 0.649511992931366
+        },
+        "turned away": {
+          "faces": 3841,
+          "clips": 22,
+          "angry": 0.16818536839364748,
+          "fearful": 0.04738349388180162,
+          "happy": 0.05649570424368654,
+          "neutral": 0.28768549856808123,
+          "sad": 0.4379067951054413,
+          "surprised": 0.002343139807341838,
+          "mean_confidence": 0.6463465690612793
+        },
+        "32 px and over, facing": {
+          "faces": 1939,
+          "clips": 22,
+          "angry": 0.17637957710159877,
+          "fearful": 0.03145951521402785,
+          "happy": 0.07839092315626611,
+          "neutral": 0.21660649819494585,
+          "sad": 0.4951005673027334,
+          "surprised": 0.0020629190304280558,
+          "mean_confidence": 0.6850420832633972
+        },
+        "32 px and over, turned away": {
+          "faces": 2604,
+          "clips": 22,
+          "angry": 0.14516129032258066,
+          "fearful": 0.04915514592933948,
+          "happy": 0.06605222734254992,
+          "neutral": 0.2726574500768049,
+          "sad": 0.4646697388632873,
+          "surprised": 0.002304147465437788,
+          "mean_confidence": 0.6558340191841125
+        },
+        "32 px and over, facing, sharper half": {
+          "faces": 996,
+          "clips": 22,
+          "angry": 0.15562248995983935,
+          "fearful": 0.03815261044176707,
+          "happy": 0.10441767068273092,
+          "neutral": 0.21485943775100402,
+          "sad": 0.48493975903614456,
+          "surprised": 0.002008032128514056,
+          "mean_confidence": 0.7008381485939026
+        },
+        "32 px and over, facing, blurrier half": {
+          "faces": 943,
+          "clips": 20,
+          "angry": 0.19830328738069988,
+          "fearful": 0.024390243902439025,
+          "happy": 0.05090137857900318,
+          "neutral": 0.21845174973488865,
+          "sad": 0.5058324496288441,
+          "surprised": 0.0021208907741251328,
+          "mean_confidence": 0.668358325958252
+        },
+        "darker quarter": {
+          "faces": 2308,
+          "clips": 22,
+          "angry": 0.18197573656845753,
+          "fearful": 0.022097053726169845,
+          "happy": 0.022530329289428077,
+          "neutral": 0.28466204506065856,
+          "sad": 0.4861351819757366,
+          "surprised": 0.0025996533795493936,
+          "mean_confidence": 0.6373670697212219
+        }
+      },
+      "student, square 1.2x": {
+        "all": {
+          "faces": 9232,
+          "clips": 22,
+          "angry": 0.17233535528596186,
+          "fearful": 0.058383882149046794,
+          "happy": 0.06390814558058926,
+          "neutral": 0.1391897746967071,
+          "sad": 0.5631499133448874,
+          "surprised": 0.0030329289428076256,
+          "mean_confidence": 0.679501473903656
+        },
+        "under 20 px wide": {
+          "faces": 1620,
+          "clips": 19,
+          "angry": 0.19753086419753085,
+          "fearful": 0.05802469135802469,
+          "happy": 0.04259259259259259,
+          "neutral": 0.10432098765432099,
+          "sad": 0.5975308641975309,
+          "surprised": 0.0,
+          "mean_confidence": 0.6587042808532715
+        },
+        "20 to 31 px": {
+          "faces": 3069,
+          "clips": 22,
+          "angry": 0.21700879765395895,
+          "fearful": 0.07624633431085044,
+          "happy": 0.04138155751058977,
+          "neutral": 0.10166177908113393,
+          "sad": 0.5610948191593352,
+          "surprised": 0.002606712284131639,
+          "mean_confidence": 0.6729668974876404
+        },
+        "32 to 47 px": {
+          "faces": 1873,
+          "clips": 22,
+          "angry": 0.1591030432461292,
+          "fearful": 0.05819540843566471,
+          "happy": 0.053390282968499736,
+          "neutral": 0.13400961025093433,
+          "sad": 0.590496529631607,
+          "surprised": 0.004805125467164976,
+          "mean_confidence": 0.6933901309967041
+        },
+        "48 px and over": {
+          "faces": 2670,
+          "clips": 22,
+          "angry": 0.1149812734082397,
+          "fearful": 0.038202247191011236,
+          "happy": 0.1101123595505618,
+          "neutral": 0.20711610486891385,
+          "sad": 0.5254681647940075,
+          "surprised": 0.004119850187265918,
+          "mean_confidence": 0.6898881793022156
+        },
+        "facing the camera": {
+          "faces": 5391,
+          "clips": 22,
+          "angry": 0.18920422927100725,
+          "fearful": 0.05360786496011872,
+          "happy": 0.06473752550547208,
+          "neutral": 0.12650714153218326,
+          "sad": 0.5627898349100352,
+          "surprised": 0.003153403821183454,
+          "mean_confidence": 0.6847742795944214
+        },
+        "turned away": {
+          "faces": 3841,
+          "clips": 22,
+          "angry": 0.14865920333246552,
+          "fearful": 0.06508721687060662,
+          "happy": 0.06274407706326478,
+          "neutral": 0.15699036709190314,
+          "sad": 0.5636552980994533,
+          "surprised": 0.002863837542306691,
+          "mean_confidence": 0.6721009612083435
+        },
+        "32 px and over, facing": {
+          "faces": 1939,
+          "clips": 22,
+          "angry": 0.15059308922124806,
+          "fearful": 0.0407426508509541,
+          "happy": 0.1000515729757607,
+          "neutral": 0.17276946879834967,
+          "sad": 0.5301701908200103,
+          "surprised": 0.005673027333677153,
+          "mean_confidence": 0.7127112746238708
+        },
+        "32 px and over, turned away": {
+          "faces": 2604,
+          "clips": 22,
+          "angry": 0.12019969278033794,
+          "fearful": 0.05069124423963134,
+          "happy": 0.07680491551459294,
+          "neutral": 0.18010752688172044,
+          "sad": 0.5687403993855606,
+          "surprised": 0.0034562211981566822,
+          "mean_confidence": 0.6754125356674194
+        },
+        "32 px and over, facing, sharper half": {
+          "faces": 996,
+          "clips": 22,
+          "angry": 0.14056224899598393,
+          "fearful": 0.03815261044176707,
+          "happy": 0.13052208835341367,
+          "neutral": 0.23393574297188754,
+          "sad": 0.44779116465863456,
+          "surprised": 0.009036144578313253,
+          "mean_confidence": 0.711780309677124
+        },
+        "32 px and over, facing, blurrier half": {
+          "faces": 943,
+          "clips": 20,
+          "angry": 0.16118769883351008,
+          "fearful": 0.043478260869565216,
+          "happy": 0.06786850477200425,
+          "neutral": 0.10816542948038176,
+          "sad": 0.6171792152704135,
+          "surprised": 0.0021208907741251328,
+          "mean_confidence": 0.7136945128440857
+        },
+        "darker quarter": {
+          "faces": 2308,
+          "clips": 22,
+          "angry": 0.12045060658578856,
+          "fearful": 0.05762564991334489,
+          "happy": 0.032062391681109186,
+          "neutral": 0.11178509532062392,
+          "sad": 0.675476603119584,
+          "surprised": 0.0025996533795493936,
+          "mean_confidence": 0.6862686276435852
+        }
+      },
+      "teacher, app crop": {
+        "all": {
+          "faces": 9232,
+          "clips": 22,
+          "angry": 0.3006932409012132,
+          "fearful": 0.031087521663778164,
+          "happy": 0.07289861351819757,
+          "neutral": 0.11416811091854419,
+          "sad": 0.4785528596187175,
+          "surprised": 0.0025996533795493936,
+          "mean_confidence": 0.5110031962394714
+        },
+        "under 20 px wide": {
+          "faces": 1620,
+          "clips": 19,
+          "angry": 0.3969135802469136,
+          "fearful": 0.014197530864197531,
+          "happy": 0.059876543209876544,
+          "neutral": 0.0654320987654321,
+          "sad": 0.46111111111111114,
+          "surprised": 0.0024691358024691358,
+          "mean_confidence": 0.4181996285915375
+        },
+        "20 to 31 px": {
+          "faces": 3069,
+          "clips": 22,
+          "angry": 0.35288367546432065,
+          "fearful": 0.022482893450635387,
+          "happy": 0.044965786901270774,
+          "neutral": 0.07429130009775171,
+          "sad": 0.5037471489084392,
+          "surprised": 0.0016291951775822744,
+          "mean_confidence": 0.4948658049106598
+        },
+        "32 to 47 px": {
+          "faces": 1873,
+          "clips": 22,
+          "angry": 0.2979177789642285,
+          "fearful": 0.03416978109983983,
+          "happy": 0.06460224239188468,
+          "neutral": 0.10571276027762948,
+          "sad": 0.4965296316070475,
+          "surprised": 0.0010678056593699946,
+          "mean_confidence": 0.5327408909797668
+        },
+        "48 px and over": {
+          "faces": 2670,
+          "clips": 22,
+          "angry": 0.1842696629213483,
+          "fearful": 0.04906367041198502,
+          "happy": 0.11872659176029962,
+          "neutral": 0.19550561797752808,
+          "sad": 0.44756554307116103,
+          "surprised": 0.0048689138576779025,
+          "mean_confidence": 0.5706110596656799
+        },
+        "facing the camera": {
+          "faces": 5391,
+          "clips": 22,
+          "angry": 0.3333333333333333,
+          "fearful": 0.02429975885735485,
+          "happy": 0.06918938972361342,
+          "neutral": 0.09664255240215174,
+          "sad": 0.47375255054720833,
+          "surprised": 0.0027824151363383415,
+          "mean_confidence": 0.5044691562652588
+        },
+        "turned away": {
+          "faces": 3841,
+          "clips": 22,
+          "angry": 0.2548815412652955,
+          "fearful": 0.04061442332725853,
+          "happy": 0.07810466024472794,
+          "neutral": 0.1387659463681333,
+          "sad": 0.4852902889872429,
+          "surprised": 0.002343139807341838,
+          "mean_confidence": 0.5201740264892578
+        },
+        "32 px and over, facing": {
+          "faces": 1939,
+          "clips": 22,
+          "angry": 0.25116039195461576,
+          "fearful": 0.036101083032490974,
+          "happy": 0.0959257349149046,
+          "neutral": 0.14543579164517792,
+          "sad": 0.4667354306343476,
+          "surprised": 0.0046415678184631255,
+          "mean_confidence": 0.5725685954093933
+        },
+        "32 px and over, turned away": {
+          "faces": 2604,
+          "clips": 22,
+          "angry": 0.2162058371735791,
+          "fearful": 0.04800307219662058,
+          "happy": 0.0967741935483871,
+          "neutral": 0.16820276497695852,
+          "sad": 0.4685099846390169,
+          "surprised": 0.002304147465437788,
+          "mean_confidence": 0.5419142842292786
+        },
+        "32 px and over, facing, sharper half": {
+          "faces": 996,
+          "clips": 22,
+          "angry": 0.21887550200803213,
+          "fearful": 0.04317269076305221,
+          "happy": 0.12048192771084337,
+          "neutral": 0.21385542168674698,
+          "sad": 0.39457831325301207,
+          "surprised": 0.009036144578313253,
+          "mean_confidence": 0.5892518162727356
+        },
+        "32 px and over, facing, blurrier half": {
+          "faces": 943,
+          "clips": 20,
+          "angry": 0.28525980911983034,
+          "fearful": 0.02863202545068929,
+          "happy": 0.06998939554612937,
+          "neutral": 0.07317073170731707,
+          "sad": 0.542948038176034,
+          "surprised": 0.0,
+          "mean_confidence": 0.5549476742744446
+        },
+        "darker quarter": {
+          "faces": 2308,
+          "clips": 22,
+          "angry": 0.24826689774696706,
+          "fearful": 0.020363951473136917,
+          "happy": 0.050693240901213174,
+          "neutral": 0.06889081455805893,
+          "sad": 0.6096187175043327,
+          "surprised": 0.002166377816291161,
+          "mean_confidence": 0.5085583925247192
+        }
+      },
+      "teacher, square 1.2x": {
+        "all": {
+          "faces": 9232,
+          "clips": 22,
+          "angry": 0.2572573656845754,
+          "fearful": 0.03986135181975736,
+          "happy": 0.09521230502599654,
+          "neutral": 0.12110051993067592,
+          "sad": 0.4814774696707106,
+          "surprised": 0.005090987868284229,
+          "mean_confidence": 0.5256246328353882
+        },
+        "under 20 px wide": {
+          "faces": 1620,
+          "clips": 19,
+          "angry": 0.295679012345679,
+          "fearful": 0.03148148148148148,
+          "happy": 0.07530864197530865,
+          "neutral": 0.08395061728395062,
+          "sad": 0.5092592592592593,
+          "surprised": 0.004320987654320987,
+          "mean_confidence": 0.4651232659816742
+        },
+        "20 to 31 px": {
+          "faces": 3069,
+          "clips": 22,
+          "angry": 0.30237862495927015,
+          "fearful": 0.03877484522645813,
+          "happy": 0.06875203649397198,
+          "neutral": 0.07787552948843271,
+          "sad": 0.5089605734767025,
+          "surprised": 0.0032583903551645487,
+          "mean_confidence": 0.5174551606178284
+        },
+        "32 to 47 px": {
+          "faces": 1873,
+          "clips": 22,
+          "angry": 0.26641751201281366,
+          "fearful": 0.041110517885744796,
+          "happy": 0.08542445274959957,
+          "neutral": 0.11211959423384944,
+          "sad": 0.48852108916177256,
+          "surprised": 0.006406833956219968,
+          "mean_confidence": 0.533298134803772
+        },
+        "48 px and over": {
+          "faces": 2670,
+          "clips": 22,
+          "angry": 0.1756554307116105,
+          "fearful": 0.04531835205992509,
+          "happy": 0.1445692883895131,
+          "neutral": 0.199625468164794,
+          "sad": 0.4280898876404494,
+          "surprised": 0.006741573033707865,
+          "mean_confidence": 0.5663408041000366
+        },
+        "facing the camera": {
+          "faces": 5391,
+          "clips": 22,
+          "angry": 0.2763865702096086,
+          "fearful": 0.035614913745130775,
+          "happy": 0.08996475607493971,
+          "neutral": 0.10740122426266,
+          "sad": 0.48451122240771655,
+          "surprised": 0.006121313299944352,
+          "mean_confidence": 0.5242972373962402
+        },
+        "turned away": {
+          "faces": 3841,
+          "clips": 22,
+          "angry": 0.23040874772194742,
+          "fearful": 0.045821400676907056,
+          "happy": 0.10257745378807602,
+          "neutral": 0.14032803957302786,
+          "sad": 0.4772194740952877,
+          "surprised": 0.0036448841447539702,
+          "mean_confidence": 0.5274877548217773
+        },
+        "32 px and over, facing": {
+          "faces": 1939,
+          "clips": 22,
+          "angry": 0.22743682310469315,
+          "fearful": 0.037648272305312015,
+          "happy": 0.11964930376482723,
+          "neutral": 0.1593604951005673,
+          "sad": 0.44662197008767407,
+          "surprised": 0.009283135636926251,
+          "mean_confidence": 0.570420503616333
+        },
+        "32 px and over, turned away": {
+          "faces": 2604,
+          "clips": 22,
+          "angry": 0.20238095238095238,
+          "fearful": 0.04800307219662058,
+          "happy": 0.1205837173579109,
+          "neutral": 0.16666666666666666,
+          "sad": 0.4577572964669739,
+          "surprised": 0.004608294930875576,
+          "mean_confidence": 0.5395360589027405
+        },
+        "32 px and over, facing, sharper half": {
+          "faces": 996,
+          "clips": 22,
+          "angry": 0.20281124497991967,
+          "fearful": 0.0391566265060241,
+          "happy": 0.14156626506024098,
+          "neutral": 0.21987951807228914,
+          "sad": 0.38353413654618473,
+          "surprised": 0.013052208835341365,
+          "mean_confidence": 0.5820021033287048
+        },
+        "32 px and over, facing, blurrier half": {
+          "faces": 943,
+          "clips": 20,
+          "angry": 0.25344644750795337,
+          "fearful": 0.036055143160127257,
+          "happy": 0.09650053022269353,
+          "neutral": 0.09544008483563096,
+          "sad": 0.513255567338282,
+          "surprised": 0.005302226935312832,
+          "mean_confidence": 0.5581879019737244
+        },
+        "darker quarter": {
+          "faces": 2308,
+          "clips": 22,
+          "angry": 0.24393414211438474,
+          "fearful": 0.03552859618717504,
+          "happy": 0.08145580589254767,
+          "neutral": 0.07062391681109186,
+          "sad": 0.5667244367417678,
+          "surprised": 0.0017331022530329288,
+          "mean_confidence": 0.5167195200920105
+        }
+      }
+    },
+    "teacher_student_agree": 0.38832322357019067,
+    "student_label_changes_with_square_crop": 0.45309792027729634,
+    "clip_level": {
+      "as the app does": {
+        "clips_with_faces": 22,
+        "top_emotion_counts": {
+          "angry": 0,
+          "fearful": 0,
+          "happy": 0,
+          "neutral": 6,
+          "sad": 16,
+          "surprised": 0
+        },
+        "mean_mix": {
+          "angry": 0.17127154540352485,
+          "fearful": 0.08522549026589833,
+          "happy": 0.10461693321695241,
+          "neutral": 0.24844159543103314,
+          "sad": 0.37983284086689245,
+          "surprised": 0.010611595544497006
+        },
+        "top_emotion": {
+          "bernie-philadelphia-2016": "sad",
+          "bribir-carnival-kostrena": "neutral",
+          "broomfield-blues-2026": "sad",
+          "chicago-pride-2026": "sad",
+          "cologne-pride-2026": "sad",
+          "desfile-llamadas-2025-cuareim": "neutral",
+          "durga-puja-falguni-2013": "sad",
+          "durga-puja-sovabazar-2012": "sad",
+          "ec-vsv-supporters-2009": "sad",
+          "equality-march-krakow-2023": "sad",
+          "europride-thessaloniki-2024": "sad",
+          "fete-du-citron-menton-2020": "sad",
+          "football-supporters-cc-by-2": "neutral",
+          "marseillaise-demo-2026-10-17": "sad",
+          "moscow-internet-rally-2017-v11": "neutral",
+          "nwaottam-festival-2024": "neutral",
+          "peace-march-hungary-2026-03-15": "sad",
+          "pride-parade-2022-52255157310": "neutral",
+          "roma-pride-2025": "sad",
+          "sydney-ukraine-rally-2022": "sad",
+          "sylhet-stadium-spectators-2023": "sad",
+          "tel-aviv-pride-2011": "sad"
+        }
+      },
+      "every face equal": {
+        "clips_with_faces": 22,
+        "top_emotion_counts": {
+          "angry": 0,
+          "fearful": 0,
+          "happy": 0,
+          "neutral": 6,
+          "sad": 16,
+          "surprised": 0
+        },
+        "mean_mix": {
+          "angry": 0.18650421376474513,
+          "fearful": 0.08842469746258422,
+          "happy": 0.08043037187678091,
+          "neutral": 0.25791435361161036,
+          "sad": 0.37735862086941746,
+          "surprised": 0.009367742839634008
+        },
+        "top_emotion": {
+          "bernie-philadelphia-2016": "sad",
+          "bribir-carnival-kostrena": "neutral",
+          "broomfield-blues-2026": "sad",
+          "chicago-pride-2026": "sad",
+          "cologne-pride-2026": "sad",
+          "desfile-llamadas-2025-cuareim": "neutral",
+          "durga-puja-falguni-2013": "sad",
+          "durga-puja-sovabazar-2012": "sad",
+          "ec-vsv-supporters-2009": "sad",
+          "equality-march-krakow-2023": "sad",
+          "europride-thessaloniki-2024": "sad",
+          "fete-du-citron-menton-2020": "sad",
+          "football-supporters-cc-by-2": "neutral",
+          "marseillaise-demo-2026-10-17": "sad",
+          "moscow-internet-rally-2017-v11": "neutral",
+          "nwaottam-festival-2024": "neutral",
+          "peace-march-hungary-2026-03-15": "sad",
+          "pride-parade-2022-52255157310": "neutral",
+          "roma-pride-2025": "sad",
+          "sydney-ukraine-rally-2022": "sad",
+          "sylhet-stadium-spectators-2023": "sad",
+          "tel-aviv-pride-2011": "sad"
+        }
+      },
+      "square crop": {
+        "clips_with_faces": 22,
+        "top_emotion_counts": {
+          "angry": 0,
+          "fearful": 0,
+          "happy": 1,
+          "neutral": 0,
+          "sad": 21,
+          "surprised": 0
+        },
+        "mean_mix": {
+          "angry": 0.1553449208940859,
+          "fearful": 0.09077098329895915,
+          "happy": 0.1178938524092766,
+          "neutral": 0.17413102772958697,
+          "sad": 0.44957821683964333,
+          "surprised": 0.012280998408095318
+        },
+        "top_emotion": {
+          "bernie-philadelphia-2016": "sad",
+          "bribir-carnival-kostrena": "sad",
+          "broomfield-blues-2026": "sad",
+          "chicago-pride-2026": "sad",
+          "cologne-pride-2026": "happy",
+          "desfile-llamadas-2025-cuareim": "sad",
+          "durga-puja-falguni-2013": "sad",
+          "durga-puja-sovabazar-2012": "sad",
+          "ec-vsv-supporters-2009": "sad",
+          "equality-march-krakow-2023": "sad",
+          "europride-thessaloniki-2024": "sad",
+          "fete-du-citron-menton-2020": "sad",
+          "football-supporters-cc-by-2": "sad",
+          "marseillaise-demo-2026-10-17": "sad",
+          "moscow-internet-rally-2017-v11": "sad",
+          "nwaottam-festival-2024": "sad",
+          "peace-march-hungary-2026-03-15": "sad",
+          "pride-parade-2022-52255157310": "sad",
+          "roma-pride-2025": "sad",
+          "sydney-ukraine-rally-2022": "sad",
+          "sylhet-stadium-spectators-2023": "sad",
+          "tel-aviv-pride-2011": "sad"
+        }
+      },
+      "facing faces only": {
+        "clips_with_faces": 22,
+        "top_emotion_counts": {
+          "angry": 0,
+          "fearful": 0,
+          "happy": 0,
+          "neutral": 6,
+          "sad": 16,
+          "surprised": 0
+        },
+        "mean_mix": {
+          "angry": 0.18384487525106766,
+          "fearful": 0.08275356444818593,
+          "happy": 0.09807460474517628,
+          "neutral": 0.23893471457053053,
+          "sad": 0.3868233319201884,
+          "surprised": 0.009568910621851355
+        },
+        "top_emotion": {
+          "bernie-philadelphia-2016": "sad",
+          "bribir-carnival-kostrena": "neutral",
+          "broomfield-blues-2026": "sad",
+          "chicago-pride-2026": "sad",
+          "cologne-pride-2026": "sad",
+          "desfile-llamadas-2025-cuareim": "neutral",
+          "durga-puja-falguni-2013": "sad",
+          "durga-puja-sovabazar-2012": "sad",
+          "ec-vsv-supporters-2009": "sad",
+          "equality-march-krakow-2023": "sad",
+          "europride-thessaloniki-2024": "sad",
+          "fete-du-citron-menton-2020": "sad",
+          "football-supporters-cc-by-2": "sad",
+          "marseillaise-demo-2026-10-17": "sad",
+          "moscow-internet-rally-2017-v11": "neutral",
+          "nwaottam-festival-2024": "neutral",
+          "peace-march-hungary-2026-03-15": "sad",
+          "pride-parade-2022-52255157310": "neutral",
+          "roma-pride-2025": "sad",
+          "sydney-ukraine-rally-2022": "sad",
+          "sylhet-stadium-spectators-2023": "sad",
+          "tel-aviv-pride-2011": "neutral"
+        }
+      },
+      "square, facing, equal": {
+        "clips_with_faces": 22,
+        "top_emotion_counts": {
+          "angry": 0,
+          "fearful": 0,
+          "happy": 0,
+          "neutral": 0,
+          "sad": 22,
+          "surprised": 0
+        },
+        "mean_mix": {
+          "angry": 0.17699992513311225,
+          "fearful": 0.09841797072617342,
+          "happy": 0.09131174690943067,
+          "neutral": 0.15730742587153812,
+          "sad": 0.4644256577593823,
+          "surprised": 0.011537274359838227
+        },
+        "top_emotion": {
+          "bernie-philadelphia-2016": "sad",
+          "bribir-carnival-kostrena": "sad",
+          "broomfield-blues-2026": "sad",
+          "chicago-pride-2026": "sad",
+          "cologne-pride-2026": "sad",
+          "desfile-llamadas-2025-cuareim": "sad",
+          "durga-puja-falguni-2013": "sad",
+          "durga-puja-sovabazar-2012": "sad",
+          "ec-vsv-supporters-2009": "sad",
+          "equality-march-krakow-2023": "sad",
+          "europride-thessaloniki-2024": "sad",
+          "fete-du-citron-menton-2020": "sad",
+          "football-supporters-cc-by-2": "sad",
+          "marseillaise-demo-2026-10-17": "sad",
+          "moscow-internet-rally-2017-v11": "sad",
+          "nwaottam-festival-2024": "sad",
+          "peace-march-hungary-2026-03-15": "sad",
+          "pride-parade-2022-52255157310": "sad",
+          "roma-pride-2025": "sad",
+          "sydney-ukraine-rally-2022": "sad",
+          "sylhet-stadium-spectators-2023": "sad",
+          "tel-aviv-pride-2011": "sad"
+        }
+      },
+      "square, facing, 32 px and over, equal": {
+        "clips_with_faces": 22,
+        "top_emotion_counts": {
+          "angry": 0,
+          "fearful": 0,
+          "happy": 2,
+          "neutral": 2,
+          "sad": 18,
+          "surprised": 0
+        },
+        "mean_mix": {
+          "angry": 0.152667081954157,
+          "fearful": 0.08074516916116371,
+          "happy": 0.14087121198130756,
+          "neutral": 0.19407228956040817,
+          "sad": 0.4199564107080619,
+          "surprised": 0.01168783549116777
+        },
+        "top_emotion": {
+          "bernie-philadelphia-2016": "sad",
+          "bribir-carnival-kostrena": "sad",
+          "broomfield-blues-2026": "sad",
+          "chicago-pride-2026": "neutral",
+          "cologne-pride-2026": "sad",
+          "desfile-llamadas-2025-cuareim": "happy",
+          "durga-puja-falguni-2013": "sad",
+          "durga-puja-sovabazar-2012": "sad",
+          "ec-vsv-supporters-2009": "sad",
+          "equality-march-krakow-2023": "sad",
+          "europride-thessaloniki-2024": "neutral",
+          "fete-du-citron-menton-2020": "sad",
+          "football-supporters-cc-by-2": "sad",
+          "marseillaise-demo-2026-10-17": "sad",
+          "moscow-internet-rally-2017-v11": "sad",
+          "nwaottam-festival-2024": "sad",
+          "peace-march-hungary-2026-03-15": "sad",
+          "pride-parade-2022-52255157310": "sad",
+          "roma-pride-2025": "sad",
+          "sydney-ukraine-rally-2022": "sad",
+          "sylhet-stadium-spectators-2023": "happy",
+          "tel-aviv-pride-2011": "sad"
+        }
+      },
+      "teacher, as the app does": {
+        "clips_with_faces": 22,
+        "top_emotion_counts": {
+          "angry": 4,
+          "fearful": 0,
+          "happy": 0,
+          "neutral": 0,
+          "sad": 18,
+          "surprised": 0
+        },
+        "mean_mix": {
+          "angry": 0.23612498049998515,
+          "fearful": 0.10961414930286974,
+          "happy": 0.1296375412931266,
+          "neutral": 0.1678495960064477,
+          "sad": 0.33136622136537847,
+          "surprised": 0.025407510482739527
+        },
+        "top_emotion": {
+          "bernie-philadelphia-2016": "sad",
+          "bribir-carnival-kostrena": "sad",
+          "broomfield-blues-2026": "angry",
+          "chicago-pride-2026": "angry",
+          "cologne-pride-2026": "sad",
+          "desfile-llamadas-2025-cuareim": "sad",
+          "durga-puja-falguni-2013": "sad",
+          "durga-puja-sovabazar-2012": "sad",
+          "ec-vsv-supporters-2009": "sad",
+          "equality-march-krakow-2023": "sad",
+          "europride-thessaloniki-2024": "sad",
+          "fete-du-citron-menton-2020": "sad",
+          "football-supporters-cc-by-2": "sad",
+          "marseillaise-demo-2026-10-17": "sad",
+          "moscow-internet-rally-2017-v11": "sad",
+          "nwaottam-festival-2024": "sad",
+          "peace-march-hungary-2026-03-15": "sad",
+          "pride-parade-2022-52255157310": "sad",
+          "roma-pride-2025": "sad",
+          "sydney-ukraine-rally-2022": "angry",
+          "sylhet-stadium-spectators-2023": "angry",
+          "tel-aviv-pride-2011": "sad"
+        }
+      },
+      "teacher, square, facing, equal": {
+        "clips_with_faces": 22,
+        "top_emotion_counts": {
+          "angry": 2,
+          "fearful": 0,
+          "happy": 0,
+          "neutral": 0,
+          "sad": 20,
+          "surprised": 0
+        },
+        "mean_mix": {
+          "angry": 0.23708502570272907,
+          "fearful": 0.10743480599275484,
+          "happy": 0.13058750927161358,
+          "neutral": 0.15489924248967388,
+          "sad": 0.34418743639899424,
+          "surprised": 0.025805978956970958
+        },
+        "top_emotion": {
+          "bernie-philadelphia-2016": "sad",
+          "bribir-carnival-kostrena": "sad",
+          "broomfield-blues-2026": "angry",
+          "chicago-pride-2026": "sad",
+          "cologne-pride-2026": "sad",
+          "desfile-llamadas-2025-cuareim": "sad",
+          "durga-puja-falguni-2013": "sad",
+          "durga-puja-sovabazar-2012": "sad",
+          "ec-vsv-supporters-2009": "sad",
+          "equality-march-krakow-2023": "sad",
+          "europride-thessaloniki-2024": "sad",
+          "fete-du-citron-menton-2020": "sad",
+          "football-supporters-cc-by-2": "sad",
+          "marseillaise-demo-2026-10-17": "sad",
+          "moscow-internet-rally-2017-v11": "sad",
+          "nwaottam-festival-2024": "sad",
+          "peace-march-hungary-2026-03-15": "sad",
+          "pride-parade-2022-52255157310": "sad",
+          "roma-pride-2025": "sad",
+          "sydney-ukraine-rally-2022": "angry",
+          "sylhet-stadium-spectators-2023": "sad",
+          "tel-aviv-pride-2011": "sad"
+        }
+      }
+    }
+  },
+  "compare": {
+    "teacher_student_agree_on_validation": 0.7679026323238042,
+    "ferplus_vote_for_each_fer2013_label": {
+      "angry": {
+        "faces": 406,
+        "angry": 0.5640394088669951,
+        "fearful": 0.009852216748768473,
+        "happy": 0.027093596059113302,
+        "neutral": 0.29802955665024633,
+        "sad": 0.06403940886699508,
+        "surprised": 0.03694581280788178
+      },
+      "fearful": {
+        "faces": 447,
+        "angry": 0.09619686800894854,
+        "fearful": 0.12751677852348994,
+        "happy": 0.020134228187919462,
+        "neutral": 0.40939597315436244,
+        "sad": 0.21029082774049218,
+        "surprised": 0.13646532438478748
+      },
+      "happy": {
+        "faces": 884,
+        "angry": 0.0022624434389140274,
+        "fearful": 0.0,
+        "happy": 0.9128959276018099,
+        "neutral": 0.06561085972850679,
+        "sad": 0.0011312217194570137,
+        "surprised": 0.01809954751131222
+      },
+      "neutral": {
+        "faces": 578,
+        "angry": 0.005190311418685121,
+        "fearful": 0.0,
+        "happy": 0.04844290657439446,
+        "neutral": 0.8910034602076125,
+        "sad": 0.050173010380622836,
+        "surprised": 0.005190311418685121
+      },
+      "sad": {
+        "faces": 615,
+        "angry": 0.032520325203252036,
+        "fearful": 0.00975609756097561,
+        "happy": 0.013008130081300813,
+        "neutral": 0.5463414634146342,
+        "sad": 0.38699186991869916,
+        "surprised": 0.011382113821138212
+      },
+      "surprised": {
+        "faces": 391,
+        "angry": 0.010230179028132993,
+        "fearful": 0.015345268542199489,
+        "happy": 0.04092071611253197,
+        "neutral": 0.06649616368286446,
+        "sad": 0.0025575447570332483,
+        "surprised": 0.8644501278772379
+      }
+    },
+    "what_is_said_of_faces_voted_neutral": {
+      "student": {
+        "angry": 0.10976594027441484,
+        "fearful": 0.10573042776432606,
+        "happy": 0.03228410008071025,
+        "neutral": 0.45117029862792574,
+        "sad": 0.2800645682001614,
+        "surprised": 0.020984665052461663
+      },
+      "teacher": {
+        "angry": 0.1016949152542373,
+        "fearful": 0.0847457627118644,
+        "happy": 0.018563357546408393,
+        "neutral": 0.5512510088781275,
+        "sad": 0.22598870056497175,
+        "surprised": 0.01775625504439064
+      }
+    },
+    "ready_made": {
+      "input": "grey faces, as our models get",
+      "conditions": {
+        "clean": {
+          "n": 3533,
+          "accuracy": 0.5632606849702803,
+          "called_sad": 0.16614774978771582,
+          "called_happy": 0.22445513727710162,
+          "happy_called_sad": 0.01452513966480447,
+          "mean_confidence": 0.6928068995475769
+        },
+        "24 px": {
+          "n": 3533,
+          "accuracy": 0.47042173789980185,
+          "called_sad": 0.054061703934333426,
+          "called_happy": 0.19133880554769317,
+          "happy_called_sad": 0.01005586592178771,
+          "mean_confidence": 0.6519705057144165
+        },
+        "16 px": {
+          "n": 3533,
+          "accuracy": 0.2974808944240023,
+          "called_sad": 0.006227002547410133,
+          "called_happy": 0.10133031418058307,
+          "happy_called_sad": 0.00558659217877095,
+          "mean_confidence": 0.6341982483863831
+        },
+        "motion blur": {
+          "n": 3533,
+          "accuracy": 0.34644777809227284,
+          "called_sad": 0.06878007359184829,
+          "called_happy": 0.1613359750919898,
+          "happy_called_sad": 0.04581005586592179,
+          "mean_confidence": 0.5503876805305481
+        },
+        "dark x0.3": {
+          "n": 3533,
+          "accuracy": 0.504104160769884,
+          "called_sad": 0.18030002830455705,
+          "called_happy": 0.18822530427398812,
+          "happy_called_sad": 0.04022346368715084,
+          "mean_confidence": 0.6572204232215881
+        }
+      },
+      "against_votes": 0.6073471845829569,
+      "crowd_tall": {
+        "top_emotion_share": {
+          "all": {
+            "angry": 0.01993067590987868,
+            "fearful": 0.1443890814558059,
+            "happy": 0.047118717504332754,
+            "neutral": 0.7442590987868284,
+            "sad": 0.03260398613518198,
+            "surprised": 0.01169844020797227,
+            "faces": 9232,
+            "mean_confidence": 0.530799388885498
+          },
+          "under 32 px": {
+            "angry": 0.003198976327575176,
+            "fearful": 0.1183621241202815,
+            "happy": 0.01834079761143101,
+            "neutral": 0.8517807634890169,
+            "sad": 0.005118362124120281,
+            "surprised": 0.003198976327575176,
+            "faces": 4689,
+            "mean_confidence": 0.529111921787262
+          },
+          "32 px and over": {
+            "angry": 0.037200088047545675,
+            "fearful": 0.1712524763372221,
+            "happy": 0.07682148360114462,
+            "neutral": 0.6332819722650231,
+            "sad": 0.06097292537970504,
+            "surprised": 0.020471054369359455,
+            "faces": 4543,
+            "mean_confidence": 0.532541036605835
+          }
+        },
+        "clip_top_emotion_counts": {
+          "angry": 0,
+          "fearful": 1,
+          "happy": 0,
+          "neutral": 21,
+          "sad": 0,
+          "surprised": 0
+        },
+        "clip_top_emotion": {
+          "bernie-philadelphia-2016": "neutral",
+          "bribir-carnival-kostrena": "neutral",
+          "broomfield-blues-2026": "neutral",
+          "chicago-pride-2026": "neutral",
+          "cologne-pride-2026": "neutral",
+          "desfile-llamadas-2025-cuareim": "neutral",
+          "durga-puja-falguni-2013": "neutral",
+          "durga-puja-sovabazar-2012": "neutral",
+          "ec-vsv-supporters-2009": "neutral",
+          "equality-march-krakow-2023": "neutral",
+          "europride-thessaloniki-2024": "neutral",
+          "fete-du-citron-menton-2020": "neutral",
+          "football-supporters-cc-by-2": "neutral",
+          "marseillaise-demo-2026-10-17": "fearful",
+          "moscow-internet-rally-2017-v11": "neutral",
+          "nwaottam-festival-2024": "neutral",
+          "peace-march-hungary-2026-03-15": "neutral",
+          "pride-parade-2022-52255157310": "neutral",
+          "roma-pride-2025": "neutral",
+          "sydney-ukraine-rally-2022": "neutral",
+          "sylhet-stadium-spectators-2023": "neutral",
+          "tel-aviv-pride-2011": "neutral"
+        }
+      },
+      "crowd_square": {
+        "top_emotion_share": {
+          "all": {
+            "angry": 0.0201473136915078,
+            "fearful": 0.2306109185441941,
+            "happy": 0.02957105719237435,
+            "neutral": 0.6596620450606586,
+            "sad": 0.031412478336221836,
+            "surprised": 0.02859618717504333,
+            "faces": 9232,
+            "mean_confidence": 0.46723607182502747
+          },
+          "under 32 px": {
+            "angry": 0.0036255065045851993,
+            "fearful": 0.2162507997440819,
+            "happy": 0.00981019407123054,
+            "neutral": 0.7528257624226914,
+            "sad": 0.007464278097675411,
+            "surprised": 0.010023459159735551,
+            "faces": 4689,
+            "mean_confidence": 0.45690926909446716
+          },
+          "32 px and over": {
+            "angry": 0.037200088047545675,
+            "fearful": 0.24543253356812678,
+            "happy": 0.049966982170372,
+            "neutral": 0.5635042923178516,
+            "sad": 0.0561303103675985,
+            "surprised": 0.04776579352850539,
+            "faces": 4543,
+            "mean_confidence": 0.4778948128223419
+          }
+        },
+        "clip_top_emotion_counts": {
+          "angry": 0,
+          "fearful": 2,
+          "happy": 0,
+          "neutral": 20,
+          "sad": 0,
+          "surprised": 0
+        },
+        "clip_top_emotion": {
+          "bernie-philadelphia-2016": "neutral",
+          "bribir-carnival-kostrena": "neutral",
+          "broomfield-blues-2026": "neutral",
+          "chicago-pride-2026": "neutral",
+          "cologne-pride-2026": "neutral",
+          "desfile-llamadas-2025-cuareim": "neutral",
+          "durga-puja-falguni-2013": "neutral",
+          "durga-puja-sovabazar-2012": "neutral",
+          "ec-vsv-supporters-2009": "neutral",
+          "equality-march-krakow-2023": "neutral",
+          "europride-thessaloniki-2024": "neutral",
+          "fete-du-citron-menton-2020": "neutral",
+          "football-supporters-cc-by-2": "neutral",
+          "marseillaise-demo-2026-10-17": "fearful",
+          "moscow-internet-rally-2017-v11": "neutral",
+          "nwaottam-festival-2024": "neutral",
+          "peace-march-hungary-2026-03-15": "fearful",
+          "pride-parade-2022-52255157310": "neutral",
+          "roma-pride-2025": "neutral",
+          "sydney-ukraine-rally-2022": "neutral",
+          "sylhet-stadium-spectators-2023": "neutral",
+          "tel-aviv-pride-2011": "neutral"
+        }
+      }
+    }
+  },
+  "controls": {
+    "validation_photos_also_in_training": 265,
+    "student": {
+      "all": {
+        "n": 3533,
+        "accuracy": 0.7056326068497027,
+        "called_sad": 0.18879139541466175,
+        "called_happy": 0.24568355505236342,
+        "happy_called_sad": 0.01564245810055866,
+        "mean_confidence": 0.8165407180786133
+      },
+      "repeated": {
+        "n": 265,
+        "accuracy": 0.9547169811320755,
+        "called_sad": 0.1018867924528302,
+        "called_happy": 0.10943396226415095,
+        "happy_called_sad": 0.0,
+        "mean_confidence": 0.918380081653595
+      },
+      "new": {
+        "n": 3268,
+        "accuracy": 0.6854345165238678,
+        "called_sad": 0.19583843329253367,
+        "called_happy": 0.25673194614443084,
+        "happy_called_sad": 0.016166281755196306,
+        "mean_confidence": 0.808282732963562
+      },
+      "resized_only": {
+        "n": 3533,
+        "accuracy": 0.6812906878007359,
+        "called_sad": 0.19303707896971412,
+        "called_happy": 0.2465326917633739,
+        "happy_called_sad": 0.01899441340782123,
+        "mean_confidence": 0.8055219650268555
+      }
+    },
+    "teacher": {
+      "all": {
+        "n": 3533,
+        "accuracy": 0.705349561279366,
+        "called_sad": 0.16303424851401074,
+        "called_happy": 0.2323804132465327,
+        "happy_called_sad": 0.013407821229050279,
+        "mean_confidence": 0.7877709865570068
+      },
+      "repeated": {
+        "n": 265,
+        "accuracy": 0.8867924528301887,
+        "called_sad": 0.09811320754716982,
+        "called_happy": 0.10566037735849057,
+        "happy_called_sad": 0.0,
+        "mean_confidence": 0.8616499304771423
+      },
+      "new": {
+        "n": 3268,
+        "accuracy": 0.6906364749082007,
+        "called_sad": 0.16829865361077112,
+        "called_happy": 0.24265605875152998,
+        "happy_called_sad": 0.013856812933025405,
+        "mean_confidence": 0.7817801237106323
+      },
+      "resized_only": {
+        "n": 3533,
+        "accuracy": 0.6886498726294934,
+        "called_sad": 0.1669968864987263,
+        "called_happy": 0.23775827908293234,
+        "happy_called_sad": 0.008938547486033519,
+        "mean_confidence": 0.7771022915840149
+      }
+    }
+  }
+}

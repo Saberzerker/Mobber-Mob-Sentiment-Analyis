@@ -1,49 +1,39 @@
 import React, { useCallback, useRef, useState } from 'react';
-
-const API_URL = import.meta.env.VITE_API_URL || '';
-const UNREACHABLE = "Can't reach the analysis server. Start it with: python -m app.main";
-
-// A server answer with its own detail text (400, 413, 500) is shown as is; anything else means no server.
-async function failureMessage(res) {
-  try {
-    const { detail } = await res.json();
-    if (typeof detail === 'string' && detail) return detail;
-  } catch {
-    /* body was not JSON */
-  }
-  return res.status >= 500 ? UNREACHABLE : `The server could not analyze this video (status ${res.status}).`;
-}
+import { MAX_SECONDS, analyseVideo } from './analyse';
 
 export function Upload({ onResult, onBackToSample, isSample }) {
   const [file, setFile] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [progress, setProgress] = useState(null); // null when idle
   const [error, setError] = useState(null);
+  const [note, setNote] = useState(null);
   const [dragOver, setDragOver] = useState(false);
-  const run = useRef(0);
+  const abort = useRef(null);
+  const running = progress !== null;
 
   const choose = useCallback((f) => {
-    run.current += 1; // ignore any analysis still in flight for the previous file
+    abort.current?.abort(); // forget the analysis of the previous file
     setFile(f || null);
     setError(null);
-    setLoading(false);
+    setNote(null);
+    setProgress(null);
   }, []);
 
-  const analyze = async () => {
+  const analyse = async () => {
     if (!file) return;
-    const mine = ++run.current;
-    setLoading(true);
+    const mine = new AbortController();
+    abort.current = mine;
     setError(null);
-    const body = new FormData();
-    body.append('file', file);
+    setNote(null);
+    setProgress({ phase: 'models' });
     try {
-      const res = await fetch(`${API_URL}/analyze`, { method: 'POST', body });
-      if (!res.ok) throw new Error(await failureMessage(res));
-      const result = await res.json();
-      if (mine === run.current) onResult(file, result);
+      const { result, info } = await analyseVideo(file, { signal: mine.signal, onProgress: setProgress });
+      onResult(file, result);
+      setNote(`Done in ${Math.round(info.seconds)} s on ${info.provider === 'webgpu' ? 'the graphics chip (WebGPU)' : 'the processor (WASM)'}.`);
     } catch (err) {
-      if (mine === run.current) setError(err instanceof TypeError ? UNREACHABLE : err.message);
+      if (err.name === 'AbortError') setNote('Cancelled.');
+      else setError(err.message || "This video couldn't be analysed.");
     } finally {
-      if (mine === run.current) setLoading(false);
+      if (abort.current === mine) setProgress(null);
     }
   };
 
@@ -62,17 +52,25 @@ export function Upload({ onResult, onBackToSample, isSample }) {
       }}
     >
       <h2>Use your own video</h2>
-      <p className="note">This needs the analysis server. The sample above keeps working without it.</p>
+      <p className="note">
+        Your video stays on this computer. It is read here in the browser, up to {MAX_SECONDS / 60} minutes long, and nothing is uploaded.
+      </p>
       <div className="upload-row">
-        <input type="file" accept="video/*" id="file-input" className="visually-hidden" onChange={(e) => choose(e.target.files[0])} />
-        <label className="btn secondary" htmlFor="file-input">
+        <input type="file" accept="video/*" id="file-input" className="visually-hidden" disabled={running} onChange={(e) => choose(e.target.files[0])} />
+        <label className="btn secondary" htmlFor="file-input" aria-disabled={running}>
           {file ? 'Choose another video' : 'Choose a video'}
         </label>
         <span className="file-name">{file ? file.name : 'or drop one here'}</span>
-        <button type="button" className="btn" onClick={analyze} disabled={!file || loading}>
-          {loading ? 'Analyzing...' : 'Analyze video'}
-        </button>
-        {!isSample && (
+        {running ? (
+          <button type="button" className="btn secondary" onClick={() => abort.current?.abort()}>
+            Cancel
+          </button>
+        ) : (
+          <button type="button" className="btn" onClick={analyse} disabled={!file}>
+            Analyze video
+          </button>
+        )}
+        {!isSample && !running && (
           <button
             type="button"
             className="link-btn"
@@ -90,9 +88,17 @@ export function Upload({ onResult, onBackToSample, isSample }) {
           {error}
         </p>
       )}
-      {loading && (
+      {running && (
         <p role="status" className="note">
-          Reading the video. This can take a few minutes for long clips.
+          {progress.phase === 'models'
+            ? 'Loading the models (about 20 to 35 MB the first time)...'
+            : `Reading frame ${progress.done} of ${progress.total}...`}
+          {progress.phase === 'frames' && <progress value={progress.done} max={progress.total} style={{ marginLeft: 8 }} />}
+        </p>
+      )}
+      {note && !running && (
+        <p role="status" className="note">
+          {note}
         </p>
       )}
     </div>

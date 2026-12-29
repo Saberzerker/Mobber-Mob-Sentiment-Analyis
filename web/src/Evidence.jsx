@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { COLORS, ORDER, medianFaceWidth, pct } from './mix';
 import { BarRows, ChartFrame, Measured, Missing, Swatch } from './ui';
 import { useWidth } from './useWidth';
-import { clips, sequence, smallFaces, student } from './results';
+import { clips, controls, sequence, smallFaces, student } from './results';
 
 const SIZES = ['48', '32', '24', '16', '12'];
 const sizeKey = (s) => (s === '48' ? 'clean' : `${s} px`);
@@ -36,7 +36,7 @@ function ClearFace() {
         {guess && ` Always guessing ${guess.always} would be right ${pct(guess.accuracy, 1)}.`}
       </p>
       <p className="caveat">
-        These scores are on the FER2013 validation images, which were also used to choose the model, so they are a little generous. The final test images have not been used yet.
+        These scores are on the FER2013 validation images, which were also used to choose the model, so they are a little generous.{controls && ` ${controls.validation_photos_also_in_training} of the ${controls.student.all.n.toLocaleString('en')} are exact copies of training images: without them the student gets ${pct(controls.student.new.accuracy, 1)} and the teacher ${pct(controls.teacher.new.accuracy, 1)}.`} The final test images have not been used yet.
       </p>
       </div>
       <div className="b-chart">
