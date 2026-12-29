@@ -36,6 +36,13 @@ npm run dev
 
 Open http://localhost:5173. The API runs on port 8000, with docs at `/docs`. The page opens on a saved analysis of one of two 15 s sample clips (`web/public/sample.webm` and `sample2.webm`, each with a `.json`), so it works without the API; the API is only needed for your own videos. Its numbers are read from `results/` when the page is built.
 
+To run the API in Docker instead (the page is not included):
+
+```bash
+docker build -t mobber .
+docker run -p 8000:7860 mobber
+```
+
 `POST /analyze` takes one MP4, AVI, MOV, WebM or MKV file, up to 200 MB. `GET /health` returns `{"status": "ok"}`.
 
 ## Results so far
@@ -58,7 +65,6 @@ The LSTM is tested on 4 videos of events it never trained on, and it barely beat
 - **Averaging:** large faces dominate, and a crowd split between moods looks neutral.
 - **Faces only:** the scene, body language and sound are ignored.
 - **Distillation:** we haven't trained a student without the teacher, so we don't know whether the teacher helped.
-- **Docker:** the Dockerfile hasn't been built or tested.
 
 ## Train it
 
