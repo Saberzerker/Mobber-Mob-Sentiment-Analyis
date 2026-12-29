@@ -8,7 +8,7 @@
 | [chinhsuanwu/mobilevit-pytorch](https://github.com/chinhsuanwu/mobilevit-pytorch) | MobileViT-XXS student model architecture | Apache 2.0 |
 | [lucidrains/vit-pytorch](https://github.com/lucidrains/vit-pytorch) | ViT implementation reference and distillation patterns | MIT |
 | [ehtisham-sadiq/Crowd-Emotion-Recognition](https://github.com/ehtisham-sadiq/Crowd-Emotion-Recognition) | Deployment reference (PyTorch + Streamlit web app) | MIT |
-| [serengil/deepface](https://github.com/serengil/deepface) | Face detection and extraction (RetinaFace backend) | MIT |
+| [serengil/deepface](https://github.com/serengil/deepface) | Face detection in the original version | MIT |
 | [huggingface/transformers](https://github.com/huggingface/transformers) | ViT-base-patch16-224 pretrained backbone | Apache 2.0 |
 
 ## Papers
@@ -25,11 +25,10 @@
 
 ## Datasets
 
-- **Synthetic data** used for VAE and LSTM training (generated in notebook)
-- **FER2013** (planned): Public facial expression dataset from Kaggle for knowledge distillation
-- **AffectNet** (planned): Large-scale facial expression dataset with valence-arousal annotations
+- **FER2013**: public facial expression dataset, used to train and check the student
+- **Wikimedia Commons videos**: 22 clips for the VAE and LSTM, listed with authors and licences in `data/videos.csv`
 
 ## Pretrained Models
 
 - `google/vit-base-patch16-224` from HuggingFace Model Hub
-- RetinaFace face detector via DeepFace library
+- [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) face detector from OpenCV Zoo (MIT)

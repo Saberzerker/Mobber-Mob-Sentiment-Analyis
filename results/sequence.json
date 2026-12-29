@@ -1,0 +1,220 @@
+{
+  "run_id": "20261228T201801Z",
+  "command": [
+    "scripts/train_sequence.py",
+    "--force"
+  ],
+  "config": {
+    "videos_csv": "data\\videos.csv",
+    "seq_dir": "data\\sequences",
+    "model_dir": "models",
+    "out": "results\\sequence.json",
+    "seed": 42,
+    "betas": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "max_epochs": 300,
+    "patience": 20,
+    "batch_size": 256,
+    "lr": 0.001,
+    "bootstrap": 2000,
+    "force": true,
+    "window": 10,
+    "latent_dim": 4,
+    "device": "cpu"
+  },
+  "environment": {
+    "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 13:52:56) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.14.1+cu126",
+    "numpy": "2.5.5",
+    "commit": "2cee6741e6d0beb711cd205a6b3707c06a08f9ee"
+  },
+  "split": {
+    "event_to_split": {
+      "Pride Parade 2022 (unspecified city)": "val",
+      "Europride Thessaloniki 2024 march": "val",
+      "Peace March for Hungary, 15 March 2026": "val",
+      "We stand with Ukraine demonstration, Sydney 2022": "val",
+      "Football supporters (unspecified match)": "test",
+      "Nwaottam Festival, Opobo, Nigeria": "test",
+      "Durga Puja spectators, Kolkata 2012": "test",
+      "Desfile de Llamadas 2025, Montevideo": "test",
+      "Equality March, Krakow 2023": "train",
+      "Chicago Pride Parade 2026": "train",
+      "Bernie Sanders rally, Philadelphia 2016": "train",
+      "Pride parade (Tel Aviv/Dublin Pride 2011)": "train",
+      "Demonstration, Paris area 17 Oct 2026": "train",
+      "Fete du Citron, Menton 2020 (Golden Fruits Parade)": "train",
+      "Internet freedom rally, Moscow 2017-07-23": "train",
+      "Spectators, Sylhet International Stadium 2023": "train",
+      "Broomfield Blues 2026, London": "train",
+      "Cologne Pride 2026 (CSD parade)": "train",
+      "Roma Pride 2025, Budapest": "train",
+      "Bribir carnival group, Kostrena, Croatia": "train",
+      "Ice hockey supporters (EC VSV)": "train",
+      "Durga Puja spectators, Kolkata 2013": "train"
+    },
+    "clips": {
+      "train": [
+        "tel-aviv-pride-2011",
+        "durga-puja-falguni-2013",
+        "ec-vsv-supporters-2009",
+        "bernie-philadelphia-2016",
+        "moscow-internet-rally-2017-v11",
+        "fete-du-citron-menton-2020",
+        "equality-march-krakow-2023",
+        "sylhet-stadium-spectators-2023",
+        "roma-pride-2025",
+        "chicago-pride-2026",
+        "cologne-pride-2026",
+        "broomfield-blues-2026",
+        "marseillaise-demo-2026-10-17",
+        "bribir-carnival-kostrena"
+      ],
+      "val": [
+        "sydney-ukraine-rally-2022",
+        "pride-parade-2022-52255157310",
+        "europride-thessaloniki-2024",
+        "peace-march-hungary-2026-03-15"
+      ],
+      "test": [
+        "durga-puja-sovabazar-2012",
+        "football-supporters-cc-by-2",
+        "nwaottam-festival-2024",
+        "desfile-llamadas-2025-cuareim"
+      ]
+    }
+  },
+  "counts": {
+    "train": {
+      "clips": 14,
+      "frames": 4753,
+      "frames_with_faces": 4664,
+      "windows": 4417
+    },
+    "val": {
+      "clips": 4,
+      "frames": 1742,
+      "frames_with_faces": 1739,
+      "windows": 1669
+    },
+    "test": {
+      "clips": 4,
+      "frames": 1509,
+      "frames_with_faces": 1455,
+      "windows": 1217
+    }
+  },
+  "vae": {
+    "chosen_beta": 0.0001,
+    "train_mean_baseline_val_recon": 0.0749148577451706,
+    "runs": [
+      {
+        "beta": 0.0001,
+        "val_recon": 0.0005319483461789787,
+        "val_kl_per_dim": [
+          3.1633028984069824,
+          3.224184274673462,
+          2.9559435844421387,
+          3.2451746463775635
+        ],
+        "best_epoch": 298,
+        "epochs_run": 300
+      },
+      {
+        "beta": 0.001,
+        "val_recon": 0.0042050741612911224,
+        "val_kl_per_dim": [
+          1.8900346755981445,
+          0.00022640782117377967,
+          1.350692868232727,
+          2.0921618938446045
+        ],
+        "best_epoch": 289,
+        "epochs_run": 300
+      },
+      {
+        "beta": 0.01,
+        "val_recon": 0.01424867007881403,
+        "val_kl_per_dim": [
+          0.999480664730072,
+          0.001021644682623446,
+          0.004238442052155733,
+          0.7254067063331604
+        ],
+        "best_epoch": 81,
+        "epochs_run": 101
+      }
+    ]
+  },
+  "lstm": {
+    "val_mse": 0.2796080410480499,
+    "best_epoch": 30,
+    "epochs_run": 50
+  },
+  "test": {
+    "n_windows": 1217,
+    "latent_mse": {
+      "lstm": {
+        "pooled": 0.28869694471359253,
+        "per_video": 0.2835363745689392
+      },
+      "repeat_last": {
+        "pooled": 0.4136938452720642,
+        "per_video": 0.4071190655231476
+      },
+      "window_mean": {
+        "pooled": 0.3026310205459595,
+        "per_video": 0.29928290843963623
+      }
+    },
+    "emotion_tvd": {
+      "lstm_decoded": {
+        "pooled": 0.17547743022441864,
+        "per_video": 0.17240628600120544
+      },
+      "last_observed_group": {
+        "pooled": 0.2013903558254242,
+        "per_video": 0.19752128422260284
+      },
+      "decoded_last_mu": {
+        "pooled": 0.2010575234889984,
+        "per_video": 0.19713068008422852
+      }
+    },
+    "lstm_minus_repeat_last_mse": {
+      "pooled_mean": -0.12499691545963287,
+      "bootstrap95_over_event_groups": [
+        -0.13632294371887876,
+        -0.10557046990645559
+      ],
+      "n_event_groups": 4
+    },
+    "lstm_minus_window_mean_mse": {
+      "pooled_mean": -0.013934058137238026,
+      "bootstrap95_over_event_groups": [
+        -0.028248170440316328,
+        -0.008750880157554543
+      ]
+    },
+    "vae_test": {
+      "recon": 0.0003351161431055516,
+      "train_mean_baseline_recon": 0.08731632679700851,
+      "kl_per_dim": [
+        3.024597644805908,
+        3.2744157314300537,
+        2.921656847000122,
+        3.2561936378479004
+      ]
+    },
+    "verdict": "LSTM better than repeat-last (lower error, interval below 0)"
+  },
+  "onnx_max_abs_diff": {
+    "vae_mu": 4.76837158203125e-07,
+    "trajectory": 2.980232238769531e-07
+  },
+  "seconds": 31.687849521636963
+}

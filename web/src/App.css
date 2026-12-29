@@ -44,6 +44,12 @@ header p {
   margin-bottom: 1.5rem;
   transition: border-color 0.3s, background 0.3s;
   cursor: pointer;
+  position: relative;
+}
+
+.drop-zone:focus-within {
+  outline: 3px solid #667eea;
+  outline-offset: 2px;
 }
 
 .drop-zone:hover,
@@ -53,7 +59,12 @@ header p {
 }
 
 .drop-zone input[type='file'] {
-  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
 
 .drop-zone label {
@@ -190,4 +201,39 @@ footer {
   color: #666;
   font-size: 0.75rem;
   margin-top: 0.5rem;
+}
+
+.video-wrap {
+  position: relative;
+  margin: 0 auto 1.5rem;
+  background: #000;
+}
+
+.video-wrap video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.face-box {
+  position: absolute;
+  border: 2px solid #fff;
+}
+
+.face-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 0 0.25rem;
+  white-space: nowrap;
 }

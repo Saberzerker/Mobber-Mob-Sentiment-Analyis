@@ -1,226 +1,90 @@
-# Mobber — Crowd Emotion & Tension Trajectory Analyzer
+# Mobber
 
-A three-stage pipeline that transforms video of crowds into real-time mob tension trajectories using knowledge-distilled face classification, variational autoencoding, and LSTM prediction.
+Upload a video of a group or crowd and get its emotions over time: a box and emotion for each face, the group's emotion mix, a tension score, and how far the mood has drifted from the opening seconds.
 
-## Architecture
+This is a research project. The pipeline runs end to end, but **its mood readings aren't reliable on real crowds yet**. See [Limits](#limits).
+
+## How it works
 
 ```
-Video Frame
-    │
-    ▼
-[DeepFace RetinaFace] ── face detection
-    │
-    ▼
-[MobileViT-XXS Student] ── per-face emotion classification (6 classes)
-    │
-    ▼
-[Area-weighted aggregation] ── 6D group emotion vector per frame
-    │
-    ▼
-[GroupVAE] ── compress to z=8 latent state
-    │
-    ▼
-[TrajectoryLSTM] ── predict next latent state from window of 10 frames
-    │
-    ▼
-Mob Score = (arousal × 0.6) + (|negative_valence| × 0.4)
+Video, sampled 5 times a second
+  -> YuNet finds faces (16 px or larger)
+  -> MobileViT-XXS student gives 6 emotion scores per face
+  -> average per frame, weighted by face size
+  -> tension score, valence, arousal and drift
+  -> GroupVAE (6 numbers to 4) and an LSTM that guesses the next 0.2 s
 ```
 
-### Models
+- **Tension** = arousal x 0.6 + negative valence x 0.4, from 0 to 0.616. It follows arousal, so an all-happy crowd (0.288) scores above an all-sad one (0.090).
+- **Drift** compares the last 3 seconds with the first 3 seconds, from 0 to 1.
+- Faces are never identified.
 
-| Model | Purpose | Params | Format |
-|-------|---------|--------|--------|
-| **GroupVAE** | Compress 6D group emotion → z=8 latent | ~2K | `vae.onnx` |
-| **TrajectoryLSTM** | Predict future crowd state | ~10K | `trajectory.onnx` |
-| **MobileViT-XXS Student** | Lightweight face emotion classifier | ~1.2M | `student.onnx` |
+## Run it
 
-The student is distilled from a ViT-base teacher (86M params) using soft targets + feature matching, achieving ~70x compression for edge deployment.
-
-## Quick Start
-
-### Prerequisites
-
-- Python 3.9+
-- ONNX model files (see Training below)
-
-### Backend
+Needs Python 3.13 and Node.js. The ONNX models are in the repo, and no GPU is needed.
 
 ```bash
-pip install -r requirements.txt
-
-# Option A: Local ONNX files
-cp /path/to/vae.onnx models/
-cp /path/to/student.onnx models/
-cp /path/to/trajectory.onnx models/
-
-# Option B: Download from HuggingFace Hub
-export HF_MODEL_REPO=YOUR_USERNAME/mobber-models
-
-python -m app.main
+python scripts/setup.py
 ```
 
-Backend runs at `http://localhost:8000`. Swagger docs at `/docs`.
-
-### Frontend
+Start the API on Windows with `.venv\Scripts\python -m app.main`, or elsewhere with `.venv/bin/python -m app.main`. Then start the page:
 
 ```bash
 cd web
-npm install
 npm run dev
 ```
 
-Frontend runs at `http://localhost:5173` and proxies API requests to the backend.
+Open http://localhost:5173. The API runs on port 8000, with docs at `/docs`.
 
-## Training
+`POST /analyze` takes one MP4, AVI, MOV, WebM or MKV file, up to 200 MB. `GET /health` returns `{"status": "ok"}`.
 
-Open `notebooks/training.ipynb` in Google Colab (free T4 GPU). The notebook:
+## Results so far
 
-1. Generates synthetic crowd emotion data (replace with real annotations)
-2. Trains GroupVAE with beta-annealed KL loss
-3. Trains TrajectoryLSTM on VAE latent sequences
-4. Loads your existing ViT teacher (`model2.pth`)
-5. Distills into MobileViT-XXS student
-6. Validates teacher vs student accuracy/latency
-7. Exports all models as ONNX
+FER2013 scores are on its validation images (6 emotions, disgust left out). Those images were also used to choose the best epoch, so the student's score is slightly generous. The test images haven't been used.
 
-**To use real data:** Replace `generate_synthetic_vad_sequences()` with your annotated video frames. Replace `SyntheticFERDataset` with FER2013 or AffectNet. See Cell 10 in the notebook for dataset integration points.
+| Check | Result | File |
+|---|---|---|
+| Teacher (ViT-base) | 70.5% accuracy, 0.691 macro F1 | [student.json](results/student.json) |
+| Student | 70.6% accuracy, 0.692 macro F1 | [student.json](results/student.json) |
+| Student as ONNX | Same accuracy, 4 MB, 8.9 ms per face on a CPU | [student_onnx.json](results/student_onnx.json) |
+| LSTM, next 0.2 s | Error 0.289; average of the last 2 s 0.303; repeating the last value 0.414 | [sequence.json](results/sequence.json) |
 
-### Upload models to HuggingFace Hub
+The LSTM is tested on 4 videos of events it never trained on, and it barely beats the simple average.
 
-```bash
-pip install huggingface_hub
-huggingface-cli login
-huggingface-cli upload YOUR_USERNAME/mobber-models ./models/
-```
+## Limits
 
-## Deployment
+- **Small faces:** accuracy falls sharply on the small, blurred faces found in crowds.
+- **Crowd mood:** the model calls most of our 22 crowd clips sad, although most show parades and festivals. Nobody has rated those clips yet, so there is no crowd accuracy to report.
+- **Averaging:** large faces dominate, and a crowd split between moods looks neutral.
+- **Faces only:** the scene, body language and sound are ignored.
+- **Distillation:** we haven't trained a student without the teacher, so we don't know whether the teacher helped.
+- **Docker:** the Dockerfile hasn't been built or tested.
 
-| Component | Platform | Cost |
-|-----------|----------|------|
-| Models | HuggingFace Hub | Free |
-| Backend | HuggingFace Spaces (CPU Basic) | Free |
-| Frontend | Vercel | Free |
+## Train it
 
-### Deploy backend to HF Spaces
-
-Create a `Dockerfile` in your HF Spaces repo:
-
-```dockerfile
-FROM python:3.10-slim
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY . .
-ENV HF_MODEL_REPO=YOUR_USERNAME/mobber-models
-CMD ["python", "-m", "app.main"]
-```
-
-### Deploy frontend to Vercel
+`python scripts/setup.py --train` installs the training packages. You also need the teacher weights, `model2.pth` (Git LFS). Run these from the repo root with the Python in `.venv`:
 
 ```bash
-cd web
-npm run build
-# Deploy via Vercel CLI or GitHub integration
-# Set VITE_API_URL to your HF Spaces URL
+python -m scripts.check_teacher      # find the teacher's label order
+python -m scripts.train_student      # downloads FER2013 on first use
+python -m scripts.export_student
+python -m scripts.extract_sequences  # downloads the videos in data/videos.csv
+python -m scripts.train_sequence     # VAE and LSTM, split by event
+python -m pytest
 ```
 
-## API
+Add `--alpha 0 --beta 0 --name student_plain` to `train_student` to train without the teacher.
 
-### POST /analyze
+`data/videos.csv` lists the 22 Wikimedia Commons clips with their authors and licences. The clips themselves aren't in the repo.
 
-Upload a video file for analysis.
+## Folders
 
-```bash
-curl -X POST -F "file=@crowd_video.mp4" http://localhost:8000/analyze
-```
+| Folder | Contents |
+|---|---|
+| `src/` | Models, face detection and the video pipeline |
+| `app/`, `web/` | API and web page |
+| `scripts/`, `notebooks/` | Setup, training and checks |
+| `models/`, `results/` | ONNX models and measured results |
+| `app.py`, `your_emotion_script.py` | The original single-photo Flask app |
 
-Response:
-
-```json
-{
-  "frames": [
-    {
-      "timestamp": 0.0,
-      "mob_score": 0.2341,
-      "dominant_emotion": "neutral",
-      "vad": {"angry": 0.05, "fearful": 0.05, "happy": 0.1, "neutral": 0.7, "sad": 0.05, "surprised": 0.05},
-      "n_faces": 12,
-      "latent_z": [...],
-      "predicted_z": [...]
-    }
-  ],
-  "summary": {
-    "total_frames_analyzed": 45,
-    "peak_mob_score": 0.7821,
-    "peak_timestamp": 3.5,
-    "peak_emotion": "angry",
-    "avg_mob_score": 0.3456,
-    "trajectory_direction": "escalating"
-  }
-}
-```
-
-### GET /health
-
-Returns `{"status": "ok"}`.
-
-## VAD Mapping
-
-Standard Valence-Arousal-Dominance values from Russell & Mehrabian (1977):
-
-| Emotion | Valence | Arousal | Dominance |
-|---------|---------|---------|-----------|
-| angry | -0.43 | 0.67 | 0.34 |
-| fearful | -0.64 | 0.60 | -0.43 |
-| happy | 0.76 | 0.48 | 0.35 |
-| neutral | 0.00 | 0.00 | 0.00 |
-| sad | -0.63 | -0.27 | -0.33 |
-| surprised | 0.40 | 0.67 | -0.13 |
-
-**Mob score formula:** `(arousal × 0.6) + (|negative_valence| × 0.4)` — range [0, 1]. Higher = more agitated crowd.
-
-## Project Structure
-
-```
-├── notebooks/
-│   └── training.ipynb          # Colab training notebook
-├── src/
-│   ├── emotion_classifier.py   # ViT teacher + VAD utilities
-│   ├── vae.py                  # GroupVAE model
-│   ├── trajectory.py           # TrajectoryLSTM model
-│   ├── distillation.py         # KD training loop
-│   └── inference.py            # ONNX inference pipeline
-├── app/
-│   ├── main.py                 # FastAPI server
-│   └── inference.py            # Model loading + pipeline init
-├── web/
-│   ├── src/
-│   │   ├── App.jsx             # React frontend
-│   │   └── App.css             # Styles
-│   ├── package.json
-│   └── vite.config.js
-├── models/
-│   └── .gitkeep                # ONNX files (on HF Hub, not in repo)
-├── your_emotion_script.py      # Original single-frame analyzer
-├── app.py                      # Original Flask app
-├── model2.pth                  # Pre-trained ViT teacher weights
-├── requirements.txt
-├── cite.md                     # Credits & references
-└── README.md
-```
-
-## Tech Stack
-
-- **Face Detection:** DeepFace (RetinaFace backend)
-- **Teacher Model:** ViT-base-patch16-224 (HuggingFace Transformers, 7-class)
-- **Student Model:** MobileViT-XXS (knowledge-distilled, 6-class)
-- **Latent Compression:** GroupVAE (6D emotion probs → z=8, beta-annealed KL)
-- **Trajectory Prediction:** 2-layer LSTM (hidden=32, window=10)
-- **Inference:** ONNX Runtime (CPU-only, no GPU needed)
-- **Backend:** FastAPI + Uvicorn
-- **Frontend:** React + Vite + Recharts
-- **Deployment:** HuggingFace Spaces + Vercel
-
-## Credits
-
-See [cite.md](cite.md) for full list of referenced repositories and papers.
+Credits are in [cite.md](cite.md).

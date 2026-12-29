@@ -5,6 +5,7 @@ from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 UPLOAD_FOLDER = 'static/uploads'
+ALLOWED_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.webp'}
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 @app.route('/', methods=['GET', 'POST'])
@@ -15,7 +16,7 @@ def index():
 
     if request.method == 'POST':
         image = request.files['image']
-        if image:
+        if image and os.path.splitext(image.filename)[1].lower() in ALLOWED_EXTENSIONS:
             filename = secure_filename(image.filename)
             path = os.path.join(UPLOAD_FOLDER, filename)
             image.save(path)
@@ -31,4 +32,4 @@ def index():
     return render_template('index.html', image_path=image_path, group_faces_path=group_faces_path, spectrum_path=spectrum_path)
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run()

@@ -1,7 +1,4 @@
-import torch.nn as nn
 import numpy as np
-from torchvision import transforms
-from transformers import ViTModel
 
 EMOTION_LABELS = ["angry", "fearful", "happy", "neutral", "sad", "surprised"]
 
@@ -14,39 +11,14 @@ VAD_MAP = {
     "surprised": {"valence": 0.40,  "arousal": 0.67, "dominance": -0.13},
 }
 
-TRANSFORM = transforms.Compose([
-    transforms.Resize((224, 224)),
-    transforms.ToTensor(),
-    transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
-])
-
-
-class EmotionViT(nn.Module):
-    """ViT-base emotion classifier. Initialized with 7 classes (FER standard)
-    to load pretrained model2.pth weights. Only first 6 are used at inference.
-    The 7th class ('disgust') is dropped during distillation to the 6-class student."""
-
-    def __init__(self, num_emotions=7):
-        super().__init__()
-        self.vit = ViTModel.from_pretrained("google/vit-base-patch16-224")
-        self.classifier = nn.Linear(768, num_emotions)
-        self.num_features = 768
-
-    def forward(self, x, return_features=False):
-        outputs = self.vit(x, output_attentions=return_features)
-        cls_token = outputs.last_hidden_state[:, 0]
-        logits = self.classifier(cls_token)
-        if return_features:
-            return logits, cls_token, outputs.attentions
-        return logits, None, None
-
 
 def compute_mob_score(emotion_probs):
     """Compute mob score from 6D emotion probability vector.
 
     Maps emotion distribution → VAD space via weighted sum, then:
         mob_score = (arousal * 0.6) + (|negative_valence| * 0.4)
-    Range [0, 1]. Higher = more agitated crowd.
+    Range [0, 0.616]: neutral is 0 and all-fearful is the maximum. Happy crowds score 0.288,
+    above sad ones (0.090), because the score follows arousal.
     """
     arousal = sum(float(emotion_probs[i]) * VAD_MAP[e]["arousal"] for i, e in enumerate(EMOTION_LABELS))
     valence = sum(float(emotion_probs[i]) * VAD_MAP[e]["valence"] for i, e in enumerate(EMOTION_LABELS))

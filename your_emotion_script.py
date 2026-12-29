@@ -1,31 +1,23 @@
-from PIL import Image
-from deepface import DeepFace
+import os
+
+import matplotlib
+matplotlib.use("Agg")  # Flask calls this off the main thread; GUI backends fail there
 import matplotlib.pyplot as plt
 import cv2
 import numpy as np
 import torch
-import torch.nn as nn
-from torchvision import transforms
-from transformers import ViTModel
 
-class EmotionViT(nn.Module):
-    def __init__(self, num_emotions=7):
-        super().__init__()
-        self.vit = ViTModel.from_pretrained("google/vit-base-patch16-224")
-        self.classifier = nn.Linear(768, num_emotions)
-
-    def forward(self, x):
-        outputs = self.vit(x)
-        cls_token = outputs.last_hidden_state[:, 0]
-        return self.classifier(cls_token), None
+from src.emotion_classifier import EMOTION_LABELS
+from src.faces import FaceDetector, preprocess
+from src.fer2013 import teacher_to_student
+from src.teacher import EmotionViT
 
 def analyze_group_emotion_with_deepface(image_path, model_path='model2.pth'):
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     model = EmotionViT().to(device)
-    model.load_state_dict(torch.load(model_path, map_location=device))
+    model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
     model.eval()
 
-    emotion_labels = ["angry", "fearful", "happy", "neutral", "sad", "surprised"]
     value_map = {
         "angry":     0.0,
         "fearful":   2.0,
@@ -35,29 +27,19 @@ def analyze_group_emotion_with_deepface(image_path, model_path='model2.pth'):
         "happy":    10.0,
     }
     val_arr=[0.0,2.0,10.0,6.0,4.0,8.0]
-    original_image = cv2.cvtColor(cv2.imread(image_path), cv2.COLOR_BGR2RGB)
-    image_for_draw = original_image.copy()
+    image_bgr = cv2.imread(image_path)
+    if image_bgr is None:
+        print("Could not read image.")
+        return None, None, None
+    image_for_draw = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB)
 
-    transform = transforms.Compose([
-        transforms.Resize((224, 224)),
-        transforms.ToTensor(),
-        transforms.Normalize(mean=[0.485, 0.456, 0.406],
-                             std=[0.229, 0.224, 0.225])
-    ])
-
-    faces = DeepFace.extract_faces(
-        img_path=image_path,
-        detector_backend='retinaface',
-        enforce_detection=False,
-        align=False
-    )
-
-    if not faces:
+    boxes = FaceDetector().detect(image_bgr)
+    if not boxes:
         print("No faces detected.")
-        return
+        return None, None, None
 
     emotions = []
-    face_crops_by_emotion = {e: [] for e in emotion_labels}
+    face_crops_by_emotion = {e: [] for e in EMOTION_LABELS}
 
     fig = plt.figure(figsize=(16, 8))
     ax1 = fig.add_subplot(1, 2, 1)
@@ -69,22 +51,17 @@ def analyze_group_emotion_with_deepface(image_path, model_path='model2.pth'):
     thickness = max(2, int(2 * scale_factor))
     val = []  # List to store weighted emotion values
     val2=[]
-    for i, face in enumerate(faces):
-        face_area = face["facial_area"]
-        x, y, w, h = face_area['x'], face_area['y'], face_area['w'], face_area['h']
-
-        face_img = face["face"]
-        face_img = (face_img * 255).astype(np.uint8)
-        face_pil = Image.fromarray(face_img)
-        face_tensor = transform(face_pil).unsqueeze(0).to(device)
+    for x, y, w, h in boxes:
+        face_bgr = image_bgr[y:y + h, x:x + w]
+        face_tensor = torch.from_numpy(preprocess(face_bgr)).unsqueeze(0).to(device)
 
         with torch.no_grad():
-            outputs = model(face_tensor)
-            probs = torch.softmax(outputs[0], dim=1).cpu().numpy()[0]
-            a=torch.dot(torch.tensor(probs[:6]),torch.tensor(val_arr))
+            logits, _ = model(face_tensor)
+            probs = torch.softmax(teacher_to_student(logits), dim=1).cpu().numpy()[0]
+            a=torch.dot(torch.tensor(probs),torch.tensor(val_arr))
             print(probs)
             emotion_idx = np.argmax(probs)
-            emotion = emotion_labels[emotion_idx]
+            emotion = EMOTION_LABELS[emotion_idx]
             confidence = probs[emotion_idx]
             val.append(a)  # Weighted value
             val2.append(value_map[emotion])
@@ -96,7 +73,7 @@ def analyze_group_emotion_with_deepface(image_path, model_path='model2.pth'):
                     (x, max(0, y - 10)), cv2.FONT_HERSHEY_SIMPLEX, font_scale, (0, 255, 0), thickness)
 
         # Store cropped face for emotion group display
-        resized_crop = cv2.resize(face_img, (100, 100))
+        resized_crop = cv2.resize(cv2.cvtColor(face_bgr, cv2.COLOR_BGR2RGB), (100, 100))
         face_crops_by_emotion[emotion].append(resized_crop)
 
     # Calculate overall mob score
@@ -114,11 +91,11 @@ def analyze_group_emotion_with_deepface(image_path, model_path='model2.pth'):
 
     # Emotion bar chart
     unique, counts = np.unique(emotions, return_counts=True)
-    emotion_counts = {e: 0 for e in emotion_labels}
+    emotion_counts = {e: 0 for e in EMOTION_LABELS}
     for emotion, count in zip(unique, counts):
         emotion_counts[emotion] = count
 
-    ax2.bar(emotion_labels, [emotion_counts[e] for e in emotion_labels], color='skyblue')
+    ax2.bar(EMOTION_LABELS, [emotion_counts[e] for e in EMOTION_LABELS], color='skyblue')
     ax2.set_title("Emotion Distribution")
     ax2.set_xlabel("Emotion")
     ax2.set_ylabel("Count")
@@ -126,15 +103,16 @@ def analyze_group_emotion_with_deepface(image_path, model_path='model2.pth'):
 
     plt.tight_layout()
     fig.canvas.draw()  # 🔥 Add this line before saving
+    os.makedirs("static/uploads", exist_ok=True)
     plt.savefig("static/uploads/output.png")
     plt.close(fig)
 
     # Show cropped faces by emotion
-    fig_crop, axs = plt.subplots(len(emotion_labels), 1, figsize=(10, len(emotion_labels) * 2))
-    if len(emotion_labels) == 1:
+    fig_crop, axs = plt.subplots(len(EMOTION_LABELS), 1, figsize=(10, len(EMOTION_LABELS) * 2))
+    if len(EMOTION_LABELS) == 1:
         axs = [axs]  # If only one row
 
-    for idx, emotion in enumerate(emotion_labels):
+    for idx, emotion in enumerate(EMOTION_LABELS):
         faces = face_crops_by_emotion[emotion]
         if not faces:
             axs[idx].axis('off')

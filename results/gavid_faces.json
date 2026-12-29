@@ -1,0 +1,60 @@
+{
+  "clips_total": 3503,
+  "clips_read": 3503,
+  "clips_failed": 0,
+  "failed_clips": [],
+  "overall": {
+    "clips_read": 3503,
+    "clips_median_ge_5": 1663,
+    "source_videos_median_ge_5": 152,
+    "clips_median_ge_10": 572,
+    "source_videos_median_ge_10": 73,
+    "clips_median_ge_20": 107,
+    "source_videos_median_ge_20": 25,
+    "median_face_px_of_clips": 27.7
+  },
+  "by_group_emotion": {
+    "Negative": {
+      "clips_read": 978,
+      "clips_median_ge_5": 580,
+      "source_videos_median_ge_5": 90,
+      "clips_median_ge_10": 204,
+      "source_videos_median_ge_10": 42,
+      "clips_median_ge_20": 38,
+      "source_videos_median_ge_20": 13,
+      "median_face_px_of_clips": 29.6
+    },
+    "Neutral": {
+      "clips_read": 776,
+      "clips_median_ge_5": 309,
+      "source_videos_median_ge_5": 77,
+      "clips_median_ge_10": 87,
+      "source_videos_median_ge_10": 27,
+      "clips_median_ge_20": 19,
+      "source_videos_median_ge_20": 5,
+      "median_face_px_of_clips": 35.3
+    },
+    "Positive": {
+      "clips_read": 1749,
+      "clips_median_ge_5": 774,
+      "source_videos_median_ge_5": 118,
+      "clips_median_ge_10": 281,
+      "source_videos_median_ge_10": 50,
+      "clips_median_ge_20": 50,
+      "source_videos_median_ge_20": 15,
+      "median_face_px_of_clips": 24.0
+    }
+  },
+  "clips_without_group_emotion": [],
+  "command": "scripts/count_gavid_faces.py",
+  "settings": {
+    "model": "models/yunet.onnx",
+    "score_threshold": 0.6,
+    "frame_quantiles": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "face_size": "min(box w, box h) in px, frame size as decoded"
+  }
+}

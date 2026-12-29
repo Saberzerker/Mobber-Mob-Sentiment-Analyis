@@ -6,7 +6,6 @@ dist/
 build/
 *.egg
 
-models/*.onnx
 models/*.pth
 models/*.pt
 !models/.gitkeep
@@ -27,10 +26,14 @@ Thumbs.db
 *.swp
 *.swo
 
-static/uploads/*.png
+static/uploads/
 *.mp4
 *.avi
 *.mov
 
 .ipynb_checkpoints/
 model2.pth
+
+data/*
+!data/videos.csv
+runs/

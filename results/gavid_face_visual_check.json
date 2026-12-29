@@ -1,0 +1,17 @@
+{
+  "method": "Middle frame of 40 random clips (seed 0, median < 10) and 20 random clips (seed 0, median >= 10). Crowd = about 10 or more visible people, judged by eye by the agent. Sheets in data/gavid/sample_sheets/ (under10_01-07.jpg, ge10_01-04.jpg). Picks in data/gavid/sample_sheets/picks.txt.",
+  "command": "scripts/make_gavid_sheets.py",
+  "under10": {
+    "sampled": 40,
+    "crowd_clear": ["160_6.mp4", "201_18.mp4", "216_7.mp4", "344_32.mp4", "364_26.mp4", "386_10.mp4", "411_85.mp4", "53_2.mp4"],
+    "borderline": ["127_11.mp4", "204_11.mp4", "23_12.mp4", "27_23.mp4", "366_563.mp4"],
+    "not_crowd": 27
+  },
+  "ge10": {
+    "sampled": 20,
+    "crowd_clear": ["103_21.mp4", "119_10.mp4", "149_23.mp4", "178_1.mp4", "178_11.mp4", "200_4.mp4", "210_4.mp4", "214_86.mp4", "214_91.mp4", "217_17.mp4", "2_43.mp4", "36_17.mp4", "418_465.mp4", "72_11.mp4", "79_345.mp4", "90_262.mp4", "94_14.mp4"],
+    "borderline": ["149_92.mp4", "188_17.mp4", "27_149.mp4"],
+    "not_crowd": 0
+  },
+  "note": "Small samples: 40 and 20 clips. Rates are estimates, not counts over all clips."
+}

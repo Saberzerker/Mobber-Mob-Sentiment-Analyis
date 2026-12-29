@@ -1,63 +1,48 @@
 import torch
-import torch.nn as nn
+from torch import nn
 
 
-class StudentONNXWrapper(nn.Module):
-    """Wraps a student model for clean ONNX export.
-
-    Strips the multi-output forward (logits, features, attention) down to
-    single-output (logits only) so ONNX runtime gets a clean 1-in → 1-out graph.
-    """
-
+class _Logits(nn.Module):
     def __init__(self, student):
         super().__init__()
         self.student = student
 
     def forward(self, x):
-        out = self.student(x, return_features=False)
-        if isinstance(out, tuple):
-            return out[0]
-        return out
+        return self.student(x)[0]  # EmotionStudent returns (logits, features)
 
 
-def export_student_onnx(student, path, device="cpu"):
-    wrapped = StudentONNXWrapper(student).to(device)
-    wrapped.eval()
-    dummy = torch.randn(1, 3, 224, 224).to(device)
+class _Mu(nn.Module):
+    """VAE encoder mean only: inference is deterministic, no sampling."""
+
+    def __init__(self, vae):
+        super().__init__()
+        self.vae = vae
+
+    def forward(self, x):
+        return self.vae.encode(x)[0]
+
+
+def _export(model, dummy, path, out_name):
+    model.eval()
     torch.onnx.export(
-        wrapped,
+        model,
         dummy,
-        path,
+        str(path),
         input_names=["input"],
-        output_names=["logits"],
-        dynamic_axes={"input": {0: "batch"}},
-        opset_version=14,
+        output_names=[out_name],
+        dynamic_axes={"input": {0: "batch"}, out_name: {0: "batch"}},
+        opset_version=17,
+        dynamo=False,
     )
 
 
-def export_vae_onnx(vae, path, device="cpu"):
-    vae.eval()
-    dummy = torch.randn(1, 6).to(device)
-    torch.onnx.export(
-        vae,
-        dummy,
-        path,
-        input_names=["input"],
-        output_names=["recon", "mu", "logvar", "z"],
-        dynamic_axes={"input": {0: "batch"}},
-        opset_version=14,
-    )
+def export_student_onnx(student, path):
+    _export(_Logits(student), torch.randn(1, 3, 224, 224), path, "logits")
 
 
-def export_lstm_onnx(lstm, path, device="cpu", window=10):
-    lstm.eval()
-    dummy = torch.randn(1, window, 8).to(device)
-    torch.onnx.export(
-        lstm,
-        dummy,
-        path,
-        input_names=["input"],
-        output_names=["predicted_z"],
-        dynamic_axes={"input": {0: "batch"}},
-        opset_version=14,
-    )
+def export_vae_onnx(vae, path):
+    _export(_Mu(vae), torch.randn(1, 6), path, "mu")
+
+
+def export_lstm_onnx(lstm, path, window=10):
+    _export(lstm, torch.randn(1, window, lstm.lstm.input_size), path, "predicted_z")

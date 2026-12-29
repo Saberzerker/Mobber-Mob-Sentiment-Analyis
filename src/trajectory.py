@@ -1,4 +1,5 @@
-import torch.nn as nn
+import numpy as np
+from torch import nn
 
 
 class TrajectoryLSTM(nn.Module):
@@ -8,7 +9,7 @@ class TrajectoryLSTM(nn.Module):
     Hidden states are managed internally — no external h0/c0 needed for inference.
     """
 
-    def __init__(self, input_dim=8, hidden_dim=32, num_layers=2):
+    def __init__(self, input_dim=4, hidden_dim=32, num_layers=2):
         super().__init__()
         self.lstm = nn.LSTM(input_dim, hidden_dim, num_layers, batch_first=True)
         self.fc = nn.Linear(hidden_dim, input_dim)
@@ -20,9 +21,17 @@ class TrajectoryLSTM(nn.Module):
         return self.fc(out[:, -1, :])
 
 
-def create_sequences(z_data, window=10):
-    sequences, targets = [], []
-    for i in range(len(z_data) - window):
-        sequences.append(z_data[i : i + window])
-        targets.append(z_data[i + window])
-    return sequences, targets
+def create_sequences(segments, window=10, dim=4):
+    """Sliding windows over a list of (T, dim) arrays; a window never crosses two segments.
+
+    Returns (N, window, dim) inputs and (N, dim) next-step targets.
+    """
+    xs, ys = [], []
+    for seg in segments:
+        seg = np.asarray(seg, dtype=np.float32)
+        for i in range(len(seg) - window):
+            xs.append(seg[i : i + window])
+            ys.append(seg[i + window])
+    if not xs:
+        return np.empty((0, window, dim), np.float32), np.empty((0, dim), np.float32)
+    return np.stack(xs), np.stack(ys)

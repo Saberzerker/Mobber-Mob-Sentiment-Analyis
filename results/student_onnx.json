@@ -1,0 +1,9 @@
+{
+  "weights": "runs\\student\\best.pt",
+  "parameters": 952950,
+  "size_mb": 4.037766,
+  "max_logit_difference_from_pytorch": 1.71661376953125e-05,
+  "val_accuracy": 0.7056326068497027,
+  "val_macro_f1": 0.6917338290266284,
+  "cpu_ms_per_face": 8.902675999561325
+}
